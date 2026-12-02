@@ -35,7 +35,12 @@ import { hash32 } from "@/lib/prng"
 import { tierFor, TIERS, tierIndex, uniquenessScore } from "@/lib/score"
 import type { AcceptedBody, SubmitBody } from "@/lib/server/pipeline"
 import { clusterDirection, radiusFor } from "@/lib/sphere/layout"
-import { findCluster, type Snapshot } from "@/lib/sphere/snapshot"
+import {
+  findCluster,
+  sphereState,
+  type Snapshot,
+  type SphereState,
+} from "@/lib/sphere/snapshot"
 import { THEMES } from "@/lib/sphere/themes"
 import { clientCheck, MAX_CHARS, MIN_CHARS, normalizeEntry } from "@/lib/text"
 
@@ -127,10 +132,18 @@ function record(t0: number, outcome: string, server: number | null) {
   })
 }
 
-export function Experience({ deepLink }: { deepLink?: DeepLink }) {
+type Props = {
+  deepLink?: DeepLink
+  /** What the server expects the snapshot to say, so the box and header are right before it loads. */
+  initialState: SphereState
+}
+
+export function Experience({ deepLink, initialState }: Props) {
   const [controller] = useState(() => new SphereController())
   const [snap, setSnap] = useState<Snapshot | null>(null)
-  const [snapFailed, setSnapFailed] = useState(false)
+  const [snapFailed, setSnapFailed] = useState<"network" | "server" | null>(
+    null
+  )
   const [, setVersion] = useState(0)
   const [paused, setPaused] = useState(false)
   const [glState, setGlState] = useState<GLState>("checking")
@@ -165,29 +178,37 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
     return () => mq.removeEventListener("change", apply)
   }, [])
 
-  // The sphere comes from one cached JSON file. Live data refreshes every minute while the tab is visible.
+  // The sphere comes from one cached JSON file. While entries are open it refreshes every minute the tab is
+  // visible; otherwise nothing can change it.
   useEffect(() => {
     let stopped = false
     let timer = 0
     const load = async (): Promise<Snapshot | null> => {
+      let res: Response
       try {
-        const res = await fetch("/sphere.json")
+        res = await fetch("/sphere.json")
+      } catch {
+        if (!stopped) setSnapFailed("network")
+        return null
+      }
+      try {
         if (!res.ok) throw new Error(String(res.status))
         const s = (await res.json()) as Snapshot
         if (stopped) return null
         setSnap(s)
-        setSnapFailed(false)
+        setSnapFailed(null)
         controller.setSnapshot(s)
         // A cached snapshot can be older than this visitor's own landings; keep them on the sphere.
         for (const l of landings.current) controller.applyLanding(l.c, l.N)
         return s
       } catch {
-        if (!stopped) setSnapFailed(true)
+        // The server answered but couldn't draw the sphere (its database is down or paused).
+        if (!stopped) setSnapFailed("server")
         return null
       }
     }
     void load().then((s) => {
-      if (stopped || !s || s.mode !== "live") return
+      if (stopped || !s || !s.accepting) return
       timer = window.setInterval(() => {
         if (document.visibilityState === "visible") void load()
       }, 60_000)
@@ -243,7 +264,9 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
         return
       }
       setFieldError(null)
-      const preview = snap.mode === "simulated"
+      // Entries not open (the simulation, or a database with no models yet): a local preview that never
+      // sends the words anywhere.
+      const preview = !snap.accepting
       if (!preview) {
         const spent = quotaSpent()
         if (spent) {
@@ -283,7 +306,7 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
         await controller.land(previewTarget(entry), performance.now())
         record(t0, "preview", null)
         await sleep(CARD_DELAY_MS)
-        setOutcome({ kind: "preview" })
+        setOutcome({ kind: "preview", simulated: snap.mode === "simulated" })
         setPhase("result")
         announce(ANNOUNCE.preview)
         return
@@ -320,6 +343,19 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
           setPhase("idle")
           announce(msg)
           requestAnimationFrame(() => box.current?.focus())
+        } else if (
+          body?.error === "models_unavailable" ||
+          body?.error === "no_database"
+        ) {
+          // Entries closed or paused since the snapshot said they were open: say so, never fake a landing.
+          backToBox(
+            {
+              kind: "error",
+              title: ERRORS.pausedTitle,
+              message: ERRORS.paused,
+            },
+            `${ERRORS.pausedTitle}. ${ERRORS.paused}`
+          )
         } else {
           const message =
             body?.error === "bot_check" ? ERRORS.botCheck : ERRORS.unavailable
@@ -409,14 +445,16 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
     requestAnimationFrame(() => box.current?.focus())
   }
 
-  const simulated = snap?.mode === "simulated"
+  const state = snap ? sphereState(snap) : initialState
   const replacesBox =
     phase === "result" &&
     !!outcome &&
     ["accepted", "held", "preview"].includes(outcome.kind)
   const accepted = outcome?.kind === "accepted" ? outcome.body : null
   const sphereNote = snapFailed
-    ? SPHERE.loadFailed
+    ? snapFailed === "network"
+      ? SPHERE.loadFailed
+      : SPHERE.unavailable
     : glState === "off"
       ? SPHERE.noWebgl
       : null
@@ -425,14 +463,14 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
     <>
       <SphereStage
         controller={controller}
-        simulated={simulated}
+        simulated={state === "simulated"}
         paused={paused}
         onAnnounce={announce}
         onGlState={setGlState}
       />
       <SiteHeader
         total={snap ? (controller.snapshot?.total ?? snap.total) : null}
-        simulated={simulated}
+        state={state}
         paused={paused}
         onPausedChange={setPaused}
         note={sphereNote}
@@ -469,7 +507,7 @@ export function Experience({ deepLink }: { deepLink?: DeepLink }) {
               onSubmit={submit}
               busy={phase === "sending"}
               error={fieldError}
-              preview={simulated}
+              preview={state !== "open"}
               placeholder={
                 deepLink && deepOpen ? BOX.deepLinkPlaceholder : undefined
               }

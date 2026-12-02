@@ -8,16 +8,19 @@ One glass box floats in front of a slowly turning sphere of light. You type one 
 
 ## What is real right now
 
-Production runs with **no database and no models**. Nothing free was available to give it either:
-- Supabase's free tier is full with two live products.
-- No Neon store is connected to the Vercel account.
-- The Vercel AI Gateway asks for a card before it will answer.
+Production has **a real database but no models**, so it runs as a labelled preview.
+
+- **The database is real.** It's the Supabase project `samelight` (ref `xtlebftgkzgidxhbsqia`, us-east-1, Postgres 17, free plan), with pgvector in the `extensions` schema. The schema is three migration files in `supabase/migrations/`, applied with `supabase db push`. Row-level security is on for all six tables. Each has a policy that matches no row, and the Data API roles have no grants, so the public anon key gets "permission denied" on every table. Only the app's server routes read or write. Supabase's security advisor reports no findings.
+- **The models aren't connected.** The Vercel AI Gateway won't answer until a card is on the account, even for its free credit. Without it, moderation, canonicalization and embedding can't run. Paying for public traffic is Brandon's decision.
 
 So at https://thesamelight.vercel.app:
 
-- **The sphere is simulated.** About 90,000 entries in power-law clusters come from a seeded PRNG (seed 20261201). They're labelled "Simulated" in the header, in every hover label, in the preview card and on About. The social image shows no entries or counts, so it has nothing to label. A simulated count is never presented as people.
+- **The sphere shows real entries only, and there are none yet.** It's the cold-start sky: the limb, the core's haze, "No lights yet", and a Preview badge in the header. Nothing simulated is ever mixed in. The simulated sphere appears only when there's no database at all, such as a local run with nothing configured, and there it's labelled "Simulated" wherever it shows.
 - **You can still try it.** Type, press Enter, watch the flight and see a landing. The card says plainly that it's a preview: your words weren't sent, saved, matched or scored. In this mode the page doesn't send them at all.
-- **`POST /experience` refuses:** `503 {"error":"no_database","reason":"…"}`.
+- **`POST /experience` refuses:** `503 {"error":"models_unavailable","reason":"Entries aren't open yet: …"}`. It refuses before any rate-limit slot is taken, and nothing is stored.
+- **The raw-text deletion job runs** daily at 09:00 UTC against the real database.
+
+Entries open with no code change once the models are switched on (see [Going live](#going-live)). If the provider refuses later, because its credit ran out or the card failed, `POST /experience` refuses loudly. It answers `503 models_unavailable` with the reason "Entries are paused: …". Nothing is stored, and the day's entry is given back. The page shows "Entries are paused" and puts the words back in the box.
 
 Everything else is built and verified against local Postgres 16 with pgvector, using real local models (Ollama with gpt-oss:20b and qwen3-embedding:0.6b):
 - the safety layers and their three outcomes
@@ -27,7 +30,7 @@ Everything else is built and verified against local Postgres 16 with pgvector, u
 - share links and cards
 - rate limits, encryption and retention
 
-Turning that on in production takes a handful of commands (see [Going live](#going-live)). Most of them are Brandon's decision, because they spend money or need a signup.
+Opening entries in production takes one decision and one command: connecting the models (see [Going live](#going-live)). Turnstile, the domain and the crisis-copy review complete the launch list. Each of those is Brandon's decision too, because it spends money, needs a signup or needs a person.
 
 ## Name and domain
 
@@ -257,31 +260,32 @@ See [DESIGN.md → Verification](DESIGN.md#verification). In short:
 
 ## Going live
 
-Each step is marked **free** or **Brandon's decision** (it spends money, accepts terms or needs a signup). After changing production env vars, push a commit to rebuild: /about is prerendered and reads the database flag at build time.
+Each step is marked **done**, **free** or **Brandon's decision** (it spends money, accepts terms or needs a signup). After changing production env vars, push a commit to rebuild: the home page and /about are prerendered and read the mode at build time.
 
-1. **A database (Brandon's decision).** Pick one:
-   - Neon through the Vercel Marketplace. This accepts Neon's terms; it has a free plan. Run `vercel integration add neon`, connect it to `thesamelight`, then `vercel env pull .env.production.local`.
-   - Supabase. The free tier is full, so this means pausing a project or upgrading. Then:
-     ```bash
-     supabase projects create samelight --org-id <org> --db-password "$PW" --region us-west-1
-     ```
-     Use the transaction pooler URL (port 6543) the API returns. Prepared statements turn off automatically on 6543.
-   - Then, for either, run the migration (it creates the `vector` extension and seeds the themes):
-     ```bash
-     DATABASE_URL='<url>' npx tsx scripts/migrate.ts
-     printf '%s' '<url>' | vercel env add DATABASE_URL production
-     ```
-2. **Secrets (free).**
+1. **The database (done).** Supabase project `samelight`, ref `xtlebftgkzgidxhbsqia`, us-east-1, free plan, Postgres 17. The migrations are files, applied with the CLI:
    ```bash
-   printf '%s' "$(openssl rand -base64 32)" | vercel env add RAW_TEXT_KEY production
-   printf '%s' "$(openssl rand -hex 32)" | vercel env add DEVICE_HASH_SECRET production
-   printf '%s' "$(openssl rand -hex 32)" | vercel env add IP_HASH_SECRET production
+   supabase link --project-ref xtlebftgkzgidxhbsqia
+   supabase db push --linked
    ```
-   `CRON_SECRET` is already set. Keep a copy of `RAW_TEXT_KEY`; it's the only way to read the 30-day review sample.
-3. **Models (Brandon's decision: spends money on public traffic).** Add a card to the AI Gateway in the Vercel dashboard, then set a spend limit there. On Vercel, the project's OIDC token authenticates the gateway, so no API key is needed.
+   - `20261202103300_init.sql`: the schema, with pgvector in the `extensions` schema.
+   - `20261202103310_themes.sql`: the forty theme anchors. A unit test checks them against `lib/sphere/themes.ts`.
+   - `20261202103320_lockdown.sql`: row-level security on every table, a policy that matches no row, and no grants for the Data API roles. An integration test fails if any table lacks row-level security or a policy, or if a new table appears without them.
+
+   `DATABASE_URL` in production is the transaction pooler string (port 6543) that the Management API returns, with the password filled in and `?sslmode=require` added. Prepared statements turn off automatically on 6543. A copy is in the login keychain as `samelight-database-url`.
+
+   Free projects pause after about a week with no activity. The daily retention job queries the database, and so does every sphere refresh, which should keep it awake. If it does pause, restore it from the Supabase dashboard.
+2. **Secrets (done).** `RAW_TEXT_KEY`, `DEVICE_HASH_SECRET`, `IP_HASH_SECRET` and `CRON_SECRET` were generated and set as sensitive production variables, which Vercel never shows again. `RAW_TEXT_KEY` is the only way to read the 30-day review sample, so a copy is in the login keychain as `samelight-raw-text-key`:
+   ```bash
+   RAW_TEXT_KEY="$(security find-generic-password -s samelight-raw-text-key -w)" \
+   DATABASE_URL="$(security find-generic-password -s samelight-database-url -w)" \
+   npx tsx scripts/review-sample.ts --outcome rejected
+   ```
+3. **Models (Brandon's decision: spends money on public traffic).** This is the only step between today's preview and open entries. Add a card to the AI Gateway in the Vercel dashboard, then set a spend limit there. On Vercel, the project's OIDC token authenticates the gateway, so no API key is needed.
    ```bash
    printf 'gateway' | vercel env add MODEL_PROVIDER production
+   git commit --allow-empty -m "Open entries" && git push
    ```
+   At about $0.0007 a submission (see [Cost per submission](#cost-per-submission)), 1,000 entries cost about $0.70. If the gateway refuses later, because the spend limit or the credit ran out, entries pause on their own. `POST /experience` answers 503 with the paused reason, nothing is stored, and the page says entries are paused.
    The defaults are openai/gpt-oss-20b for the gate, openai/gpt-oss-safeguard-20b for moderation and alibaba/qwen3-embedding-0.6b for embeddings. The match threshold defaults to the tuned 0.70; set `MATCH_THRESHOLD` only after re-tuning on the hosted models (step 6). `GATEWAY_GATE_MODEL=anthropic/claude-haiku-4.5` swaps the gate model. It's untested on the golden set and costs five to seven times as much.
 4. **Turnstile (Brandon's decision: Cloudflare signup).** Create a widget for thesamelight.vercel.app, then:
    ```bash
@@ -289,12 +293,12 @@ Each step is marked **free** or **Brandon's decision** (it spends money, accepts
    printf '%s' '<secret>' | vercel env add TURNSTILE_SECRET_KEY production
    ```
    Without them there's no widget and no check. Cloudflare's published test keys pass the integration tests.
-5. **The raw-text deletion job (free; already scheduled).** `vercel.json` runs `/api/cron/retention` daily at 09:00 UTC with the `CRON_SECRET`. It deletes raw text older than 30 days and rate-limit rows older than 2 days. It answers 503 until a database exists. To check it:
+5. **The raw-text deletion job (done; runs daily).** `vercel.json` runs `/api/cron/retention` daily at 09:00 UTC with the `CRON_SECRET`, against the real database. It deletes raw text older than 30 days and rate-limit rows older than 2 days. A copy of the secret is in the login keychain as `samelight-cron-secret`, so you can run it by hand:
    ```bash
-   curl -H "Authorization: Bearer $CRON_SECRET" https://thesamelight.vercel.app/api/cron/retention
+   curl -H "Authorization: Bearer $(security find-generic-password -s samelight-cron-secret -w)" \
+     https://thesamelight.vercel.app/api/cron/retention
    ```
-6. **Ship and measure (free).**
-   - `git commit --allow-empty -m "Go live" && git push`.
+6. **Measure (free, after step 3).**
    - Submit a few entries and read enter-to-landing from `window.__flights` in the console.
    - Run the golden set against the hosted models: `MODEL_PROVIDER=gateway npx tsx scripts/golden/run.ts`. It spends about $0.11 at Groq's prices. Re-tune `MATCH_THRESHOLD` from its sweep if the plateau moves.
 7. **The domain (Brandon's decision: spends money).**
@@ -312,16 +316,18 @@ npm install
 npm run dev -- -p 4317            # any free port; preview mode with nothing configured
 ```
 
-Live mode needs Postgres 16 with pgvector and the models:
+Live mode needs Postgres 16 or later with pgvector, and the models:
 
 ```bash
 brew install pgvector                     # build matches the server's major version
 createdb samelight
 cp .env.example .env.local                # DATABASE_URL=postgres://localhost/samelight, the three secrets, MODEL_PROVIDER=ollama
-DATABASE_URL=postgres://localhost/samelight npx tsx scripts/migrate.ts
+DATABASE_URL=postgres://localhost/samelight npx tsx scripts/migrate.ts   # applies supabase/migrations; refuses a remote host
 ollama pull gpt-oss:20b && ollama pull qwen3-embedding:0.6b
 npm run dev -- -p 4317
 ```
+
+`scripts/migrate.ts` is for local databases only; the hosted one is migrated with `supabase db push`. The tests and the seeded fixture stay local too, because the seeder and the test setup refuse a remote host. The golden set never touches a database.
 
 For a sphere with scores switched on, seed a fixture database. It refuses any database not named `*_fixture`:
 
@@ -348,7 +354,9 @@ The integration tests cover:
 - labels hidden below 5 members on every surface, including share pages and OG images
 - share links resolving through merge chains
 - held entries getting no score, label or link
-- the 503 without a database
+- row-level security and a policy on every table
+- the 503 without a database, and without models (nothing stored, no rate-limit slot taken)
+- a provider refusing for credit or a missing card: a 503 with the paused reason, nothing stored, and the day's slot released
 - the retention job
 - Turnstile with Cloudflare's test keys
 
@@ -370,7 +378,7 @@ lib/copy.ts              every visible string, including the held and rejected c
 lib/server/pipeline.ts   POST /experience, layer by layer
 lib/server/models/       prompts, and the gateway, Ollama and stub providers
 lib/sphere/              themes, layout, projection, snapshot, the simulation
-db/migrations/           the schema (themes, clusters, cluster_merges, submissions, rate_limits, counters)
+supabase/migrations/     the schema (themes, clusters, cluster_merges, submissions, rate_limits, counters), themes, RLS
 scripts/                 migrate, seed-fixture, golden/run, review-sample, merge-clusters, palette and tokens
 tests/                   unit, integration (Postgres + pgvector), golden set and results
 ```

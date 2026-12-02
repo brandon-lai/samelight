@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+
 import { describe, expect, it } from "vitest"
 
 import { countLine, haveLine, othersLine } from "@/lib/copy"
@@ -5,7 +8,7 @@ import { cardModel, defaultStyle } from "@/lib/share-card"
 import { clusterDirection, R_CORE, R_SHELL, radiusFor, THEME_CAP } from "@/lib/sphere/layout"
 import { buildPoints, exposureFor, memberCap, QUALITY } from "@/lib/sphere/points"
 import { simulatedSnapshot } from "@/lib/sphere/simulated"
-import { THEME_ANCHORS } from "@/lib/sphere/themes"
+import { THEME_ANCHORS, THEMES } from "@/lib/sphere/themes"
 
 describe("depth means rarity", () => {
   it("puts a singleton on the shell and an entry everyone shares at the core", () => {
@@ -91,8 +94,11 @@ describe("card copy", () => {
     )
     expect(haveLine(2, null)).toBe("You and 1 other have lived this.")
     expect(othersLine(1)).toBe("Only you, so far")
-    expect(countLine(0, false)).toBe("No lights yet. Yours can be the first.")
-    expect(countLine(90_000, true)).toBe("90,000 simulated experiences")
+    expect(countLine(0, "open")).toBe("No lights yet. Yours can be the first.")
+    // No invitation while entries aren't open.
+    expect(countLine(0, "preview")).toBe("No lights yet")
+    expect(countLine(1, "preview")).toBe("1 experience shared")
+    expect(countLine(90_000, "simulated")).toBe("90,000 simulated experiences")
   })
 
   it("never puts a label on a card for a cluster under 5", () => {
@@ -112,5 +118,22 @@ describe("card copy", () => {
     expect(defaultStyle({ tier: "firefly" })).toBe("rare")
     expect(defaultStyle({ tier: "candlelight" })).toBe("common")
     expect(defaultStyle({ tier: null })).toBe("common")
+  })
+})
+
+describe("the themes migration", () => {
+  it("holds exactly the themes and anchors the code places clusters by", () => {
+    const dir = join(process.cwd(), "supabase", "migrations")
+    const file = readdirSync(dir).find((f) => f.endsWith("_themes.sql"))!
+    const text = readFileSync(join(dir, file), "utf8")
+    const str = "'((?:[^']|'')*)'"
+    const num = "(-?\\d+\\.\\d+)"
+    const row = new RegExp(`\\((\\d+), ${str}, ${str}, ${str}, ${num}, ${num}, ${num}\\)`, "g")
+    const rows = [...text.matchAll(row)]
+    const unq = (v: string) => v.replace(/''/g, "'")
+    expect(rows.map((r) => [Number(r[1]), unq(r[2]), unq(r[3]), unq(r[4])])).toEqual(
+      THEMES.map((t, i) => [i, t.slug, t.name, t.family]),
+    )
+    rows.forEach((r, i) => THEME_ANCHORS[i].forEach((v, k) => expect(Number(r[5 + k])).toBeCloseTo(v, 5)))
   })
 })

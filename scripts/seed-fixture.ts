@@ -1,6 +1,7 @@
 // A local fixture for screenshots and manual checks: about 12,000 accepted entries in a power-law, so the
 // score is unlocked (N >= 10,000) and labels, hover and deep links have something real to show. It refuses
-// to run unless the database name ends in "_fixture", so it can never write into a real Same Light database.
+// to run unless the database is on this machine and its name ends in "_fixture", so it can never write into a
+// real Same Light database.
 // Usage: DATABASE_URL=postgres://localhost/samelight_fixture npx tsx --env-file=.env.local scripts/seed-fixture.ts
 import { randomBytes } from "node:crypto"
 
@@ -14,7 +15,7 @@ import { getModels } from "@/lib/server/models"
 import { clusterDirection } from "@/lib/sphere/layout"
 import { THEMES, themeIndex } from "@/lib/sphere/themes"
 
-import { migrate } from "./migrate"
+import { assertLocalDatabase, migrate } from "./migrate"
 
 type Named = { canonical: string; label: string | null; theme: string; size: number; isPublic?: boolean }
 
@@ -67,8 +68,7 @@ function unit(v: number[]): number[] {
 }
 
 async function main() {
-  const url = process.env.DATABASE_URL ?? ""
-  const name = url.split("/").pop()?.split("?")[0] ?? ""
+  const name = assertLocalDatabase(process.env.DATABASE_URL, "The fixture seeder")
   if (!name.endsWith("_fixture")) throw new Error(`refusing: the database name must end in _fixture (got "${name}")`)
   await migrate()
   const sql = db()

@@ -5,7 +5,7 @@ import { GET as cron } from "@/app/api/cron/retention/route"
 import { POST } from "@/app/experience/route"
 import { GET as sphere } from "@/app/sphere.json/route"
 import { db } from "@/lib/server/db"
-import { NO_DATABASE_REASON } from "@/lib/server/pipeline"
+import { MODELS_PAUSED_REASON, NO_DATABASE_REASON, NO_MODELS_REASON } from "@/lib/server/pipeline"
 
 import { countingModels, freshIp, grow, resetDb, submit, withTestDb } from "./helpers"
 
@@ -53,7 +53,7 @@ describe("POST /experience", () => {
       expect(await res.json()).toEqual({ error: "no_database", reason: NO_DATABASE_REASON })
       expect(res.headers.get("set-cookie")).toBeNull()
       const snap = await (await sphere()).json()
-      expect(snap.mode).toBe("simulated")
+      expect(snap).toMatchObject({ mode: "simulated", accepting: false })
     } finally {
       restore()
     }
@@ -107,10 +107,64 @@ describe("POST /experience", () => {
   })
 })
 
+describe("entries not open, or paused", () => {
+  const text = "I saw the northern lights from a train window"
+
+  it("with a database but no models: the real, empty sphere, a snapshot that says so, and a loud refusal", async () => {
+    const restore = withoutEnv("MODEL_PROVIDER")
+    try {
+      const snap = await (await sphere()).json()
+      expect(snap).toMatchObject({ mode: "live", accepting: false, total: 0 })
+      expect(snap.clusters.id).toEqual([])
+      const res = await post({ text })
+      expect(res.status).toBe(503)
+      expect(await res.json()).toEqual({ error: "models_unavailable", reason: NO_MODELS_REASON })
+      expect(res.headers.get("set-cookie")).toBeNull()
+    } finally {
+      restore()
+    }
+    expect(await stored()).toEqual({ submissions: 0, limits: 0 })
+  })
+
+  it("pauses loudly when the model provider refuses for credit, and never lands the entry", async () => {
+    const entriesHeld = async () => {
+      const [r] = await db()<{ n: number }[]>`select coalesce(sum(count), 0)::int as n from rate_limits where kind = 'entries'`
+      return r.n
+    }
+    // What the AI Gateway answers with no card on file, and what a spent credit looks like after the SDK's retry.
+    const noCard = Object.assign(new Error("To use free AI Gateway credit, add a credit card in the Vercel dashboard."), {
+      statusCode: 403,
+    })
+    const spent = Object.assign(new Error("Failed after 2 attempts."), {
+      lastError: Object.assign(new Error("Insufficient funds"), { statusCode: 402 }),
+    })
+    const { models, calls } = countingModels()
+    const refuse = (err: Error) => async () => {
+      throw err
+    }
+    for (const broken of [
+      { ...models, gate: refuse(noCard) },
+      { ...models, embed: refuse(spent) },
+    ]) {
+      const r = await submit(text, { models: broken })
+      expect(r).toMatchObject({ status: 503, body: { error: "models_unavailable", reason: MODELS_PAUSED_REASON } })
+      expect(r.followUp).toBeUndefined()
+    }
+    expect(calls.moderate).toBe(2)
+    expect((await stored()).submissions).toBe(0)
+    expect(await entriesHeld()).toBe(0)
+
+    // A passing glitch is not a pause.
+    const glitch = await submit(text, { models: { ...models, gate: refuse(new Error("fetch failed")) } })
+    expect(glitch).toMatchObject({ status: 503, body: { error: "unavailable" } })
+    expect(await entriesHeld()).toBe(0)
+  })
+})
+
 describe("GET /sphere.json with a database", () => {
   it("serves only real entries, never the simulation, and never anyone's words", async () => {
     const empty = await (await sphere()).json()
-    expect(empty).toMatchObject({ mode: "live", total: 0, scoreVisible: false })
+    expect(empty).toMatchObject({ mode: "live", accepting: true, total: 0, scoreVisible: false })
     expect(empty.clusters.id).toEqual([])
 
     await grow("I fainted at my own wedding during the vows", 3)

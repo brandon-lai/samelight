@@ -6,8 +6,8 @@ export type Outcome =
   | { kind: "held"; body: HeldBody }
   | { kind: "rejected"; body: RejectedBody }
   | { kind: "limited"; resetAt: string }
-  | { kind: "preview" }
-  | { kind: "error"; message: string }
+  | { kind: "preview"; simulated: boolean }
+  | { kind: "error"; message: string; title?: string }
 
 /** What a share link opens with. Only the public parts of a ShareView, never anyone's words. */
 export type DeepLink = Pick<ShareView, "shareId" | "clusterId" | "dir" | "theme" | "n" | "N" | "label" | "score" | "tier" | "earlyLight">

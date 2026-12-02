@@ -3,7 +3,7 @@ import Link from "next/link"
 
 import { buttonVariants } from "@/components/ui/button"
 import { ABOUT, HEADER, SITE } from "@/lib/copy"
-import { hasDatabase } from "@/lib/env"
+import { currentState } from "@/lib/server/snapshot"
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  const preview = !hasDatabase()
+  const state = currentState()
   const turnstile = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   return (
     <div className="pt-safe min-h-dvh px-5 pb-16 sm:px-8">
@@ -33,9 +33,9 @@ export default function AboutPage() {
           <h1 className="text-[40px] leading-tight font-extralight text-balance">
             {ABOUT.title}
           </h1>
-          {preview && (
+          {state !== "open" && (
             <p className="glass rounded-glass px-5 py-4 text-foreground">
-              {ABOUT.preview}
+              {ABOUT.preview[state]}
             </p>
           )}
           <p className="text-pretty">{ABOUT.intro}</p>

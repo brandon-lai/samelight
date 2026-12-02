@@ -80,6 +80,39 @@ const DEVICE_TOKEN = /^[A-Za-z0-9_-]{43}$/
 export const NO_DATABASE_REASON =
   "This deployment has no database, so entries can't be checked, saved, matched or scored. Nothing was stored."
 
+export const NO_MODELS_REASON =
+  "Entries aren't open yet: no moderation, canonicalization or embedding models are connected to this deployment. Nothing was stored."
+
+export const MODELS_PAUSED_REASON =
+  "Entries are paused: the AI model provider refused the request (its credit may have run out). Nothing was stored."
+
+const SECRETS_REASON = "RAW_TEXT_KEY, DEVICE_HASH_SECRET and IP_HASH_SECRET must all be set."
+
+type Secrets = { rawTextKey: string; deviceHashSecret: string; ipHashSecret: string }
+const hasSecrets = (cfg: Config): cfg is Config & Secrets =>
+  Boolean(cfg.rawTextKey && cfg.deviceHashSecret && cfg.ipHashSecret)
+
+/**
+ * True when this deployment can take a real entry: a database, the three secrets and usable models. The
+ * snapshot carries it as `accepting`, and the client never sends anyone's words unless it's true.
+ */
+export function entriesOpen(cfg: Config = config()): boolean {
+  return hasDatabase() && hasSecrets(cfg) && getModels(cfg) !== null
+}
+
+/**
+ * A refusal from the model provider's account side (no credit left, no card on file, a revoked token), as
+ * opposed to a slow or broken call. Entries then pause loudly instead of failing like a passing glitch. The
+ * AI SDK wraps errors it retried in a RetryError, so look at the last attempt.
+ */
+export function isProviderRefusal(err: unknown): boolean {
+  const e = err && typeof err === "object" && "lastError" in err ? (err as { lastError: unknown }).lastError : err
+  if (!e || typeof e !== "object") return false
+  const { statusCode, message } = e as { statusCode?: unknown; message?: unknown }
+  if (statusCode === 401 || statusCode === 402 || statusCode === 403) return true
+  return typeof message === "string" && /credit|customer_verification|insufficient.funds|billing|payment required/i.test(message)
+}
+
 export async function submitExperience(
   req: SubmitRequest,
   deps: { cfg?: Config; models?: Models | null; sql?: Sql } = {},
@@ -101,20 +134,12 @@ export async function submitExperience(
   const check = clientCheck(text)
   if (!check.ok) return { status: 400, body: { error: "invalid", reason: check.reason }, timings }
 
-  if (!cfg.rawTextKey || !cfg.deviceHashSecret || !cfg.ipHashSecret) {
-    return {
-      status: 503,
-      body: { error: "misconfigured", reason: "RAW_TEXT_KEY, DEVICE_HASH_SECRET and IP_HASH_SECRET must all be set." },
-      timings,
-    }
+  if (!hasSecrets(cfg)) {
+    return { status: 503, body: { error: "misconfigured", reason: SECRETS_REASON }, timings }
   }
   const models = deps.models === undefined ? getModels(cfg) : deps.models
   if (!models) {
-    return {
-      status: 503,
-      body: { error: "models_unavailable", reason: "No moderation and canonicalization models are configured." },
-      timings,
-    }
+    return { status: 503, body: { error: "models_unavailable", reason: NO_MODELS_REASON }, timings }
   }
 
   if (cfg.turnstileSecret) {
@@ -160,6 +185,14 @@ export async function submitExperience(
   }
   const remainingNow = async () =>
     Math.max(0, limits.entriesPerDevice - (await used(sql, deviceHash, day, "entries")))
+  const modelFailure = async (stage: string, err: unknown): Promise<SubmitResult> => {
+    const refused = isProviderRefusal(err)
+    console.error(`[experience] ${stage} failed${refused ? ", provider refused: entries paused" : ""}`, err instanceof Error ? err.message : err)
+    await releaseEntry()
+    return refused
+      ? { status: 503, body: { error: "models_unavailable", reason: MODELS_PAUSED_REASON }, setDevice, timings }
+      : { status: 503, body: { error: "unavailable" }, setDevice, timings }
+  }
 
   // Layer 4, first pass: models never see contact details.
   const scrubbed = preScrub(text)
@@ -179,9 +212,7 @@ export async function submitExperience(
     gate = g.value
     usage = { moderation: m.usage, gate: g.usage, embed: { input: 0, output: 0 } }
   } catch (err) {
-    console.error("[experience] moderation or gate failed", err instanceof Error ? err.message : err)
-    await releaseEntry()
-    return { status: 503, body: { error: "unavailable" }, setDevice, timings }
+    return modelFailure("moderation or gate", err)
   }
 
   const decision = decide(mod, gate)
@@ -267,9 +298,7 @@ export async function submitExperience(
     embedding = e.value[0]
     if (usage) usage.embed = e.usage
   } catch (err) {
-    console.error("[experience] embedding failed", err instanceof Error ? err.message : err)
-    await releaseEntry()
-    return { status: 503, body: { error: "unavailable" }, setDevice, timings }
+    return modelFailure("embedding", err)
   }
 
   const tx = performance.now()

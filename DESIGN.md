@@ -181,7 +181,7 @@ A second family was deliberately not added: the interface has about a dozen stri
 ## Layout
 
 - The sphere is the page. It is centred a little above the middle so the lower third stays clear for the glass box, which sits in the lower third as the PRD says.
-- Header: the wordmark with the live count under it (and the Simulated badge while the sphere is simulated) on the left; About and the pause-motion control on the right. Nothing else. It sits on the dark sky above the sphere, never over it at rest. A deep link's zoom on a phone can bring the limb up behind the count, where it still measures 6.45:1.
+- Header: the wordmark with the live count under it on the left, plus a badge whenever what you see isn't open and real (Simulated with no database, Preview while entries aren't open); About and the pause-motion control on the right. Nothing else. It sits on the dark sky above the sphere, never over it at rest. A deep link's zoom on a phone can bring the limb up behind the count, where it still measures 6.45:1.
 - The result card appears above the box, never over the landing cluster.
 - At 390px the box spans the width minus 12px margins and rides above the keyboard (`visualViewport`), the card takes the box's place at the bottom, and the sphere sits in the upper half so the landing stays visible. A note about how the sphere is drawn (a still, a failed load) moves from the header to just above the box below 768px, where it can't cover the sphere.
 - Spacing scale: 4, 8, 12, 16, 24, 40.
@@ -236,6 +236,13 @@ All behaviour comes from shadcn/ui on Base UI, re-themed here; nothing is hand-r
 - **Toast** (Sonner): copy-link confirmation only.
 - **Share dialog** (Dialog, ToggleGroup, Switch): Common or Rare card, the "Show my words" toggle (off by default, drawn on this device only), Share, Download, Copy link.
 - **Buttons**: 44px tall. Primary is a lamplight fill with night text. Outline (Call 988, Text 988, Back to the sphere) is a 1px input border on whatever glass it sits on. Ghost has no fill of its own, only the raised step on hover, and is only ever a card's quiet last action (Write another, Close); a ghost that leads its row is pulled 16px left so its label sits on the text column. Press scales to 0.96 over 150ms ease-out under `motion-safe`, never when disabled. `buttonVariants` always merges its classes: unmerged, outline links kept both border colours, the transparent one won, and the crisis card's two key actions rendered as captions.
+- **Modes.** The site runs in one of four, and the header, the box's hint, the result card and About each say which:
+  - *Simulated* (no database): the seeded sphere, a Simulated badge, and "simulated" on the count and on every hover label. A landing is a preview.
+  - *Preview* (a database, but entries aren't open, as on production today): the real sphere, which at launch is the empty cold-start sky, so the count reads "No lights yet" beside a Preview badge. The hint says the words stay on this screen, the page sends nothing, and the card after a landing reads "This was a preview". About opens with a one-line banner.
+  - *Open*: no badge. Before the first entry the count reads "No lights yet. Yours can be the first."; the invitation appears only when it can be accepted.
+  - *Paused* (the model provider refused mid-flight, for example when credit ran out): the orb drifts back toward the box, never the rejected dissolve. The card reads "Entries are paused", the words go back into the focused box, and the status region reads both lines.
+
+  The empty sky is a designed state, not a gap: the twilight limb and the core's haze carry it, and nothing is drawn to fake a crowd.
 - **Focus**: a 2px lamplight outline 2px outside the control (4px around the sphere, around the whole glass box for the textarea), shown instantly on keyboard focus. In Tailwind 4, `outline-none` also sets the outline-style variable to `none`, so every `focus-visible:outline-2` names `focus-visible:outline-solid` too; the Tab pass found every ring missing without it.
 
 ## Motion
@@ -259,7 +266,7 @@ All behaviour comes from shadcn/ui on Base UI, re-themed here; nothing is hand-r
 
 ## Verification
 
-Every number here was measured against a running build. "Fixture" means a local database seeded with 12,377 entries in power-law clusters (scores on); "preview" means no database (simulated sphere).
+Every number here was measured against a running build. "Fixture" means a local database seeded with 12,377 entries in power-law clusters (scores on). "Preview" means the first deploy's mode: no database, a simulated sphere. "Preview with a database" is production today: real, empty, with entries not open.
 
 **Static lint** (`sloplint.mjs app components lib --scope app`, 30 files): 0 WARN, 1 FAIL, 4 dismissed.
 

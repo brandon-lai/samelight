@@ -7,6 +7,7 @@ import { CARD, DEEP, SITE } from "@/lib/copy"
 import { hasDatabase } from "@/lib/env"
 import { db } from "@/lib/server/db"
 import { getShareView } from "@/lib/server/share"
+import { currentState } from "@/lib/server/snapshot"
 import { cardModel, defaultStyle, parseStyle } from "@/lib/share-card"
 
 const view = cache(async (shareId: string) => (hasDatabase() ? getShareView(db(), shareId) : null))
@@ -36,5 +37,5 @@ export default async function SharePage({ params }: PageProps<"/s/[shareId]">) {
   const { shareId } = await params
   const v = await view(shareId)
   if (!v) notFound()
-  return <Experience deepLink={v} />
+  return <Experience deepLink={v} initialState={currentState()} />
 }

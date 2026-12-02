@@ -1,8 +1,10 @@
 import { randomBytes } from "node:crypto"
 
-// Every file truncates the tables, so refuse any database that isn't plainly a throwaway test one.
+import { assertLocalDatabase } from "@/scripts/migrate"
+
+// Every file truncates the tables, so refuse any database that isn't plainly a throwaway local test one.
 const url = process.env.TEST_DATABASE_URL ?? "postgres://localhost/samelight_test"
-const name = new URL(url).pathname.replace(/^\//, "")
+const name = assertLocalDatabase(url, "Integration tests")
 if (!name.endsWith("_test")) {
   throw new Error(`Integration tests truncate tables, so they only run against a database named *_test, not "${name}".`)
 }

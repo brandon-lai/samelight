@@ -6,11 +6,12 @@ import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Toggle } from "@/components/ui/toggle"
-import { countLine, HEADER, SIMULATED, SITE, SPHERE } from "@/lib/copy"
+import { countLine, HEADER, PREVIEW, SIMULATED, SITE, SPHERE } from "@/lib/copy"
+import type { SphereState } from "@/lib/sphere/snapshot"
 
 type Props = {
   total: number | null
-  simulated: boolean
+  state: SphereState
   paused: boolean
   onPausedChange: (paused: boolean) => void
   /** A plain-language note about how the sphere is being shown (a still, or a failed load). */
@@ -19,7 +20,7 @@ type Props = {
 
 export function SiteHeader({
   total,
-  simulated,
+  state,
   paused,
   onPausedChange,
   note,
@@ -29,8 +30,13 @@ export function SiteHeader({
       <div className="pointer-events-auto flex min-w-0 flex-col gap-1 pt-2">
         <h1 className="text-[22px] leading-none font-[350]">{SITE.name}</h1>
         <p className="tabular flex min-h-7 flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          {total !== null && countLine(total, simulated)}
-          {simulated && <Badge variant="outline">{SIMULATED.badge}</Badge>}
+          {total !== null && countLine(total, state)}
+          {state === "simulated" && (
+            <Badge variant="outline">{SIMULATED.badge}</Badge>
+          )}
+          {state === "preview" && (
+            <Badge variant="outline">{PREVIEW.badge}</Badge>
+          )}
         </p>
         {/* Below md the note sits above the box instead (Experience), where it can't cover the sphere. */}
         {note && (

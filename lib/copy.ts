@@ -2,6 +2,7 @@
 // (no method talk, no alarm, help is available, hope without promises) and is flagged in the README
 // for review by someone with crisis-support experience before launch.
 import type { TierId } from "@/lib/score"
+import type { SphereState } from "@/lib/sphere/snapshot"
 
 export const SITE = {
   name: "Same Light",
@@ -90,10 +91,12 @@ export function haveLine(n: number, label: string | null): string {
   return `${othersLine(n)} have ${what}.`
 }
 
-export function countLine(total: number, simulated: boolean): string {
+export function countLine(total: number, state: SphereState): string {
   const n = total.toLocaleString("en-US")
-  if (simulated) return `${n} simulated experiences`
-  if (total === 0) return "No lights yet. Yours can be the first."
+  if (state === "simulated") return `${n} simulated experiences`
+  // The invitation only stands while entries are open.
+  if (total === 0)
+    return state === "open" ? "No lights yet. Yours can be the first." : "No lights yet"
   return total === 1 ? "1 experience shared" : `${n} experiences shared`
 }
 
@@ -131,7 +134,9 @@ export const RESULT = {
 export const PREVIEW = {
   badge: "Preview",
   title: "This was a preview",
-  body: "Same Light isn't taking entries yet, so your words never left this screen. They weren't sent, saved, matched or scored, and the lights around you are simulated.",
+  body: "Same Light isn't taking entries yet, so your words never left this screen. They weren't sent, saved, matched or scored.",
+  bodySimulated:
+    "Same Light isn't taking entries yet, so your words never left this screen. They weren't sent, saved, matched or scored, and the lights around you are simulated.",
   again: "Try another",
 } as const
 
@@ -209,6 +214,10 @@ export const ERRORS = {
     "We couldn't check this one just now. Your words are back in the box, so try again in a moment.",
   botCheck: "The browser check didn't pass. Reload the page and try again.",
   network: "You seem to be offline. Your words are back in the box.",
+  /** The server refused because entries are closed or paused (no models, or the model credit ran out). */
+  pausedTitle: "Entries are paused",
+  paused:
+    "Same Light isn't taking new entries right now, so yours wasn't saved or scored. Your words are back in the box.",
 } as const
 
 export const SHARE = {
@@ -246,6 +255,7 @@ export const SPHERE = {
     "A still picture of the sphere. Your browser can't draw the live one.",
   loadFailed:
     "The sphere didn't load. Check your connection, then reload the page.",
+  unavailable: "The sphere isn't available right now. Try again in a little while.",
 } as const
 
 // Labels and canonicals may end in a full stop; an announcement adds its own punctuation.
@@ -272,8 +282,13 @@ export const ABOUT = {
   title: "About Same Light",
   description:
     "How a moment finds its place in the sphere, what the score means, and what is kept.",
-  preview:
-    "Right now Same Light is a preview. The sphere is simulated, and nothing you type is sent anywhere, saved or scored.",
+  /** The banner while entries aren't open, per SphereState. */
+  preview: {
+    simulated:
+      "Right now Same Light is a preview. The sphere is simulated, and nothing you type is sent anywhere, saved or scored.",
+    preview:
+      "Right now Same Light is a preview. Entries aren't open yet, so nothing you type is sent anywhere, saved or scored.",
+  },
   intro:
     "Same Light is a sphere of light made of moments people have lived. Type one moment from your life, press Enter, and watch it land: deep in the bright core if a lot of people have lived it too, out near the rim if only a few have.",
   sections: [

@@ -1,12 +1,13 @@
 import { config, hasDatabase } from "@/lib/env"
 import { db, type Sql } from "@/lib/server/db"
+import { entriesOpen } from "@/lib/server/pipeline"
 import { simulatedSnapshot } from "@/lib/sphere/simulated"
-import { MIN_LABEL_MEMBERS, type Snapshot } from "@/lib/sphere/snapshot"
+import { MIN_LABEL_MEMBERS, type Snapshot, type SphereState } from "@/lib/sphere/snapshot"
 
 // Enough for the MVP's first months; past this, the smallest clusters drop out of the snapshot first.
 const MAX_CLUSTERS = 60_000
 
-export async function liveSnapshot(sql: Sql, unlockN: number): Promise<Snapshot> {
+export async function liveSnapshot(sql: Sql, unlockN: number, accepting = false): Promise<Snapshot> {
   const [rows, [counter]] = await Promise.all([
     sql<{ id: string; x: number; y: number; z: number; member_count: number; theme_id: number; label: string | null }[]>`
       select id, x, y, z, member_count, theme_id,
@@ -33,6 +34,7 @@ export async function liveSnapshot(sql: Sql, unlockN: number): Promise<Snapshot>
   return {
     v: 1,
     mode: "live",
+    accepting,
     generatedAt: new Date().toISOString(),
     total,
     unlockN,
@@ -42,9 +44,18 @@ export async function liveSnapshot(sql: Sql, unlockN: number): Promise<Snapshot>
   }
 }
 
-/** Live data when a database exists, the labelled simulation when it doesn't. Never a mix of the two. */
+/**
+ * Live data when a database exists, the labelled simulation when it doesn't. Never a mix of the two: with a
+ * database but no models yet, the sphere shows the real entries (none, at first) and the client runs previews.
+ */
 export async function getSnapshot(): Promise<Snapshot> {
   const cfg = config()
   if (!hasDatabase()) return simulatedSnapshot(cfg.scoreUnlockN)
-  return liveSnapshot(db(), cfg.scoreUnlockN)
+  return liveSnapshot(db(), cfg.scoreUnlockN, entriesOpen(cfg))
+}
+
+/** The same state the snapshot will report, for server-rendered pages to start in before it loads. */
+export function currentState(): SphereState {
+  if (!hasDatabase()) return "simulated"
+  return entriesOpen(config()) ? "open" : "preview"
 }

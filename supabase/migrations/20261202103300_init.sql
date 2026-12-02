@@ -1,7 +1,13 @@
 -- Same Light, initial schema. The PRD's four tables (themes, clusters, cluster_merges, submissions), plus
 -- two operational ones: rate_limits (the PRD suggests Upstash; Postgres does the job at MVP scale) and
 -- counters (N, the live total, read on every submission).
-create extension if not exists vector;
+--
+-- pgvector lives in the "extensions" schema, as Supabase recommends, never in public. The types below are
+-- schema-qualified so this file applies the same way whatever the session's search_path is; the app's queries
+-- use bare ::vector and <=>, which resolve because "extensions" is on the search_path (Supabase sets that for
+-- its roles, and scripts/migrate.ts sets it on local databases).
+create schema if not exists extensions;
+create extension if not exists vector with schema extensions;
 
 create table themes (
   id smallint primary key,
@@ -16,7 +22,7 @@ create table themes (
 create table clusters (
   id bigint generated always as identity primary key,
   theme_id smallint not null references themes (id),
-  centroid vector(1024) not null,
+  centroid extensions.vector(1024) not null,
   member_count integer not null default 0 check (member_count >= 0),
   -- A unit direction. Depth comes from member_count and N at draw time, so it never goes stale.
   x real not null,
@@ -32,7 +38,7 @@ create table clusters (
   updated_at timestamptz not null default now()
 );
 
-create index clusters_centroid_hnsw on clusters using hnsw (centroid vector_cosine_ops) where merged_into is null;
+create index clusters_centroid_hnsw on clusters using hnsw (centroid extensions.vector_cosine_ops) where merged_into is null;
 create index clusters_live_size on clusters (member_count desc) where merged_into is null;
 
 create table cluster_merges (
@@ -54,7 +60,7 @@ create table submissions (
   raw_text bytea,
   canonical_specific text,
   canonical_broad text,
-  embedding vector(1024),
+  embedding extensions.vector(1024),
   cluster_id bigint references clusters (id),
   outcome text not null check (outcome in ('accepted', 'held', 'rejected')),
   reason text,

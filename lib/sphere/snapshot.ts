@@ -4,6 +4,11 @@ export type SphereMode = "live" | "simulated"
 export type Snapshot = {
   v: 1
   mode: SphereMode
+  /**
+   * Whether this deployment takes real entries right now (a database, its secrets and usable models). When
+   * false the client runs a local preview and never sends anyone's words. Always false for the simulation.
+   */
+  accepting: boolean
   generatedAt: string
   /** N: total accepted entries. */
   total: number
@@ -45,3 +50,13 @@ export function findCluster(s: Snapshot, id: number): number {
 }
 
 export const MIN_LABEL_MEMBERS = 5
+
+/**
+ * How the sphere is running: the labelled simulation (no database), the real sphere with entries not open yet
+ * (a database but no models, so the box runs local previews), or open for real entries.
+ */
+export type SphereState = "simulated" | "preview" | "open"
+
+export function sphereState(s: Pick<Snapshot, "mode" | "accepting">): SphereState {
+  return s.mode === "simulated" ? "simulated" : s.accepting ? "open" : "preview"
+}

@@ -311,7 +311,7 @@ export function ResultCard({
       return (
         <Card className="card-enter">
           <CardHeader>
-            {title(ERRORS.title)}
+            {title(outcome.title ?? ERRORS.title)}
             <CardDescription className="text-foreground">
               {outcome.message}
             </CardDescription>
@@ -325,7 +325,7 @@ export function ResultCard({
             <Badge variant="outline">{PREVIEW.badge}</Badge>
             {title(PREVIEW.title)}
             <CardDescription className="text-foreground">
-              {PREVIEW.body}
+              {outcome.simulated ? PREVIEW.bodySimulated : PREVIEW.body}
             </CardDescription>
           </CardHeader>
           <CardFooter>

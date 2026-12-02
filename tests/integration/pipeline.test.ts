@@ -147,6 +147,24 @@ describe("the daily limit", () => {
 })
 
 describe("what is stored", () => {
+  it("keeps row-level security and a policy on every table, so Supabase's public API reads none of them", async () => {
+    const tables = await db()<{ relname: string; rls: boolean; policies: number }[]>`
+      select c.relname, c.relrowsecurity as rls,
+        (select count(*)::int from pg_policy p where p.polrelid = c.oid) as policies
+      from pg_class c
+      where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p')
+      order by c.relname`
+    expect(tables.map((t) => t.relname)).toEqual([
+      "cluster_merges",
+      "clusters",
+      "counters",
+      "rate_limits",
+      "submissions",
+      "themes",
+    ])
+    expect(tables.filter((t) => !t.rls || t.policies === 0)).toEqual([])
+  })
+
   it("has no column that could hold a raw IP address", async () => {
     const ipCols = await db()<{ table_name: string; column_name: string; data_type: string }[]>`
       select table_name, column_name, data_type from information_schema.columns
