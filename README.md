@@ -20,7 +20,7 @@ So at https://thesamelight.vercel.app:
 - **`POST /experience` refuses:** `503 {"error":"models_unavailable","reason":"Entries aren't open yet: …"}`. It refuses before any rate-limit slot is taken, and nothing is stored.
 - **The raw-text deletion job runs** daily at 09:00 UTC against the real database.
 
-Entries open with no code change once the models are switched on (see [Going live](#going-live)). If the provider refuses later, because its credit ran out or the card failed, `POST /experience` refuses loudly. It answers `503 models_unavailable` with the reason "Entries are paused: …". Nothing is stored, and the day's entry is given back. The page shows "Entries are paused" and puts the words back in the box.
+Entries open with no code change once the models are switched on (see [Going live](#going-live)). If the provider refuses later, because its credit ran out or the card failed, `POST /experience` refuses loudly. It answers `503 models_unavailable` with the reason "Entries are paused: …". Nothing is stored, and neither the day's entry nor the attempt is counted, so an outage can't leave a shared network over its attempt cap once entries resume. The page shows "Entries are paused" and puts the words back in the box.
 
 Everything else is built and verified against local Postgres 16 with pgvector, using real local models (Ollama with gpt-oss:20b and qwen3-embedding:0.6b):
 - the safety layers and their three outcomes
@@ -58,7 +58,7 @@ Pressing Enter launches the orb at once. `POST /experience` runs during the flig
 3. **Rate limits**, checked before any model runs:
    - 3 entries per device per day. The device is a random HttpOnly cookie, stored only as an HMAC.
    - 30 entries per network per day. The network key is HMAC(secret, UTC day, IP), so it can't be linked across days. No raw IP is ever stored.
-   - Attempt caps (10 per device, 60 per network), so rejected text can't be retried forever.
+   - Attempt caps (10 per device, 60 per network), so rejected text can't be retried forever. A provider refusal (credit ran out, no card) doesn't count as an attempt; a failed or timed-out model call does, because it may have cost something.
 4. **PII pre-scrub** (layer 4, first pass): emails, URLs, phone and long numbers, handles and street addresses are masked before any model sees the text.
 5. **Moderation and the gate** (layers 2 and 3) run in parallel, and `decide()` applies them in the PRD's order: a layer 2 verdict always wins. The gate is one structured call. It returns:
    - the safety flags
@@ -356,7 +356,7 @@ The integration tests cover:
 - held entries getting no score, label or link
 - row-level security and a policy on every table
 - the 503 without a database, and without models (nothing stored, no rate-limit slot taken)
-- a provider refusing for credit or a missing card: a 503 with the paused reason, nothing stored, and the day's slot released
+- a provider refusing for credit or a missing card: a 503 with the paused reason, nothing stored, and both the day's entry and the attempt given back (a passing glitch still counts the attempt)
 - the retention job
 - Turnstile with Cloudflare's test keys
 

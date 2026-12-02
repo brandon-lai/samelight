@@ -126,9 +126,9 @@ describe("entries not open, or paused", () => {
     expect(await stored()).toEqual({ submissions: 0, limits: 0 })
   })
 
-  it("pauses loudly when the model provider refuses for credit, and never lands the entry", async () => {
-    const entriesHeld = async () => {
-      const [r] = await db()<{ n: number }[]>`select coalesce(sum(count), 0)::int as n from rate_limits where kind = 'entries'`
+  it("pauses loudly when the model provider refuses for credit, and never lands the entry or uses up a try", async () => {
+    const counted = async (kind: "entries" | "attempts") => {
+      const [r] = await db()<{ n: number }[]>`select coalesce(sum(count), 0)::int as n from rate_limits where kind = ${kind}`
       return r.n
     }
     // What the AI Gateway answers with no card on file, and what a spent credit looks like after the SDK's retry.
@@ -152,12 +152,17 @@ describe("entries not open, or paused", () => {
     }
     expect(calls.moderate).toBe(2)
     expect((await stored()).submissions).toBe(0)
-    expect(await entriesHeld()).toBe(0)
+    expect(await counted("entries")).toBe(0)
+    // A refusal costs nothing and isn't the person's doing, so an outage can't lock a shared network out
+    // for the rest of the day once entries resume.
+    expect(await counted("attempts")).toBe(0)
 
-    // A passing glitch is not a pause.
+    // A passing glitch is not a pause, and it may have spent a model call, so the try still counts
+    // (once for the device and once for the network).
     const glitch = await submit(text, { models: { ...models, gate: refuse(new Error("fetch failed")) } })
     expect(glitch).toMatchObject({ status: 503, body: { error: "unavailable" } })
-    expect(await entriesHeld()).toBe(0)
+    expect(await counted("entries")).toBe(0)
+    expect(await counted("attempts")).toBe(2)
   })
 })
 

@@ -294,6 +294,8 @@ Results, all at 1440 and 390, 0 failing runs:
 - Fixture landed card: 10.05:1. Rejected, limit, under-5 and share dialog: 9.23:1 or more.
 - Deep link at 390: **6.45:1**. This is the lowest anywhere: the header count "12,385 experiences shared", where the zoomed sphere's blue limb (#2c3555) passes behind it.
 - Held card at 390: the raw worst reading is 4.54:1, an artefact. The sampled "background" is the link's own underline (#494d57), which stays visible when the glyphs are hidden, and a crop confirms it. The fill under those links is 10.6:1.
+- Production with the database (the empty sky, Preview badge), idle and the "This was a preview" card: lowest 10.59:1 ("Try another" on lamplight). "No lights yet" is 10.86:1.
+- Paused card (a real gateway refusal, local): lowest 10.53:1, the box hint. "Entries are paused" is about 17:1.
 
 **Keyboard.**
 - A real-key Tab pass gives every stop a visible ring and a name. The first pass found every ring missing (the Tailwind 4 `outline-none` trap, see Components).

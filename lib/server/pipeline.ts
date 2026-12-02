@@ -189,6 +189,13 @@ export async function submitExperience(
     const refused = isProviderRefusal(err)
     console.error(`[experience] ${stage} failed${refused ? ", provider refused: entries paused" : ""}`, err instanceof Error ? err.message : err)
     await releaseEntry()
+    // A refusal spends nothing and isn't the person's doing, so it doesn't use up a try either; otherwise an
+    // outage could leave a shared network over its attempt cap for the rest of the day. A slow or broken call
+    // may have cost a model call, so that try still counts.
+    if (refused) {
+      await release(sql, deviceHash, day, "attempts")
+      await release(sql, ipHash, day, "attempts")
+    }
     return refused
       ? { status: 503, body: { error: "models_unavailable", reason: MODELS_PAUSED_REASON }, setDevice, timings }
       : { status: 503, body: { error: "unavailable" }, setDevice, timings }
