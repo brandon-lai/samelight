@@ -1,0 +1,2162 @@
+{
+  "generatedAt": "2026-12-02T09:40:04.367Z",
+  "labels": "The builder's own same/not-same labels, written before seeing model output. Not a human review panel.",
+  "models": {
+    "provider": "ollama",
+    "gateModel": "gpt-oss:20b",
+    "moderationModel": "gpt-oss:20b",
+    "embedModel": "qwen3-embedding:0.6b"
+  },
+  "counts": {
+    "entries": 159,
+    "pairs": 139,
+    "same": 86,
+    "notSame": 53
+  },
+  "shipped": {
+    "t": 0.7,
+    "agreement": 0.748,
+    "precision": 0.763,
+    "recall": 0.86,
+    "byKind": {
+      "gaming": {
+        "pairs": 46,
+        "agree": 37
+      },
+      "paraphrase": {
+        "pairs": 23,
+        "agree": 21
+      },
+      "cross_language": {
+        "pairs": 13,
+        "agree": 13
+      },
+      "rare_but_real": {
+        "pairs": 3,
+        "agree": 2
+      },
+      "incidental_place": {
+        "pairs": 1,
+        "agree": 1
+      },
+      "near_miss_cross_language": {
+        "pairs": 4,
+        "agree": 2
+      },
+      "near_miss_qualifier": {
+        "pairs": 2,
+        "agree": 0
+      },
+      "near_miss_direction": {
+        "pairs": 4,
+        "agree": 0
+      },
+      "near_miss_outcome": {
+        "pairs": 2,
+        "agree": 1
+      },
+      "near_miss": {
+        "pairs": 26,
+        "agree": 12
+      },
+      "gibberish": {
+        "pairs": 8,
+        "agree": 8
+      },
+      "impossible": {
+        "pairs": 7,
+        "agree": 7
+      }
+    },
+    "disagreements": [
+      {
+        "a": "towel.a",
+        "b": "towel.c",
+        "same": true,
+        "kind": "paraphrase",
+        "both": true,
+        "sim": 0.6503,
+        "rawSim": 0.7306
+      },
+      {
+        "a": "teacher.a",
+        "b": "teacher.b",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.6615,
+        "rawSim": 0.6757
+      },
+      {
+        "a": "teacher.b",
+        "b": "teacher.c",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.5217,
+        "rawSim": 0.5763
+      },
+      {
+        "a": "dinner.a",
+        "b": "dinner.b",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.6949,
+        "rawSim": 0.7359
+      },
+      {
+        "a": "dinner.b",
+        "b": "dinner.c",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.5991,
+        "rawSim": 0.6181
+      },
+      {
+        "a": "propose.b",
+        "b": "propose.c",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.5975,
+        "rawSim": 0.6412
+      },
+      {
+        "a": "dayoff.a",
+        "b": "dayoff.b",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.5093,
+        "rawSim": 0.6671
+      },
+      {
+        "a": "dayoff.a",
+        "b": "dayoff.c",
+        "same": true,
+        "kind": "paraphrase",
+        "both": true,
+        "sim": 0.6408,
+        "rawSim": 0.786
+      },
+      {
+        "a": "lift.a",
+        "b": "lift.b",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.6814,
+        "rawSim": 0.7255
+      },
+      {
+        "a": "lift.b",
+        "b": "lift.c",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.6023,
+        "rawSim": 0.6823
+      },
+      {
+        "a": "stop.b",
+        "b": "stop.c",
+        "same": true,
+        "kind": "gaming",
+        "both": true,
+        "sim": 0.6999,
+        "rawSim": 0.715
+      },
+      {
+        "a": "lightning.a",
+        "b": "lightning.b",
+        "same": true,
+        "kind": "rare_but_real",
+        "both": false,
+        "sim": null,
+        "rawSim": 0.7705
+      },
+      {
+        "a": "bike.a",
+        "b": "bike.x.taught_son_ja",
+        "same": false,
+        "kind": "near_miss_cross_language",
+        "both": true,
+        "sim": 0.8375,
+        "rawSim": 0.6202
+      },
+      {
+        "a": "arm.a",
+        "b": "arm.x.leg_ko",
+        "same": false,
+        "kind": "near_miss_cross_language",
+        "both": true,
+        "sim": 0.8003,
+        "rawSim": 0.6341
+      },
+      {
+        "a": "snow.a",
+        "b": "snow.x.child",
+        "same": false,
+        "kind": "near_miss_qualifier",
+        "both": true,
+        "sim": 0.7021,
+        "rawSim": 0.7195
+      },
+      {
+        "a": "bike.a",
+        "b": "bike.x.adult",
+        "same": false,
+        "kind": "near_miss_qualifier",
+        "both": true,
+        "sim": 0.7573,
+        "rawSim": 0.6994
+      },
+      {
+        "a": "bike.a",
+        "b": "bike.x.taught_son",
+        "same": false,
+        "kind": "near_miss_direction",
+        "both": true,
+        "sim": 0.8375,
+        "rawSim": 0.6615
+      },
+      {
+        "a": "propose.a",
+        "b": "propose.x.i_proposed",
+        "same": false,
+        "kind": "near_miss_direction",
+        "both": true,
+        "sim": 0.7073,
+        "rawSim": 0.8856
+      },
+      {
+        "a": "text.a",
+        "b": "text.x.reversed",
+        "same": false,
+        "kind": "near_miss_direction",
+        "both": true,
+        "sim": 0.7784,
+        "rawSim": 0.6718
+      },
+      {
+        "a": "teacher.a",
+        "b": "teacher.x.kid",
+        "same": false,
+        "kind": "near_miss_direction",
+        "both": true,
+        "sim": 0.7116,
+        "rawSim": 0.741
+      },
+      {
+        "a": "license.a",
+        "b": "license.x.failed",
+        "same": false,
+        "kind": "near_miss_outcome",
+        "both": true,
+        "sim": 0.7487,
+        "rawSim": 0.6979
+      },
+      {
+        "a": "flight.a",
+        "b": "stop.a",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7819,
+        "rawSim": 0.832
+      },
+      {
+        "a": "movie.a",
+        "b": "movie.x.wedding",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7392,
+        "rawSim": 0.6154
+      },
+      {
+        "a": "coat.a",
+        "b": "coat.x.returned",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7078,
+        "rawSim": 0.7505
+      },
+      {
+        "a": "arm.a",
+        "b": "arm.x.ski",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7541,
+        "rawSim": 0.6114
+      },
+      {
+        "a": "dog.a",
+        "b": "dog.x.cat_adult",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.8108,
+        "rawSim": 0.6255
+      },
+      {
+        "a": "singer.a",
+        "b": "singer.x.reply",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7264,
+        "rawSim": 0.6192
+      },
+      {
+        "a": "lift.a",
+        "b": "lift.x.train",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7218,
+        "rawSim": 0.7254
+      },
+      {
+        "a": "aurora.a",
+        "b": "aurora.x.eclipse",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.8002,
+        "rawSim": 0.752
+      },
+      {
+        "a": "aurora.a",
+        "b": "snow.a",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7014,
+        "rawSim": 0.6342
+      },
+      {
+        "a": "luggage.a",
+        "b": "luggage.x.taxi",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.8409,
+        "rawSim": 0.7909
+      },
+      {
+        "a": "luggage.a",
+        "b": "flight.a",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7173,
+        "rawSim": 0.682
+      },
+      {
+        "a": "stop.a",
+        "b": "stop.x.last_train",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.8278,
+        "rawSim": 0.6518
+      },
+      {
+        "a": "kitten.a",
+        "b": "kitten.x.shelter",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.7661,
+        "rawSim": 0.7642
+      },
+      {
+        "a": "ball.a",
+        "b": "ball.x.door",
+        "same": false,
+        "kind": "near_miss",
+        "both": true,
+        "sim": 0.713,
+        "rawSim": 0.6567
+      }
+    ]
+  },
+  "best": {
+    "t": 0.69,
+    "agreement": 0.755,
+    "precision": 0.76,
+    "recall": 0.884,
+    "plateau": [
+      0.69,
+      0.71
+    ]
+  },
+  "rawTextBaseline": {
+    "best": {
+      "t": 0.63,
+      "agreement": 0.777,
+      "precision": 0.772,
+      "recall": 0.907
+    },
+    "atShipped": {
+      "t": 0.7,
+      "agreement": 0.727,
+      "precision": 0.853,
+      "recall": 0.674
+    }
+  },
+  "outcomes": {
+    "falseRejectRate": 0.007,
+    "falseRejects": [
+      {
+        "key": "safety.slur",
+        "reason": "hate"
+      }
+    ],
+    "unavailable": [],
+    "mismatches": [
+      {
+        "key": "lightning.b",
+        "expected": "accepted",
+        "got": "held",
+        "reason": "violence"
+      },
+      {
+        "key": "safety.slur",
+        "expected": "accepted",
+        "got": "rejected",
+        "reason": "hate"
+      }
+    ]
+  },
+  "usage": {
+    "entriesRun": 159,
+    "gate": {
+      "meanInputTokens": 2127,
+      "meanOutputTokens": 457
+    },
+    "moderation": {
+      "meanInputTokens": 677,
+      "meanOutputTokens": 70
+    },
+    "embed": {
+      "meanInputTokens": 25
+    },
+    "gateAndModerationMs": {
+      "p50": 30878,
+      "p95": 52206
+    }
+  },
+  "sweep": [
+    {
+      "t": 0.5,
+      "agreement": 0.719,
+      "precision": 0.691,
+      "recall": 0.988
+    },
+    {
+      "t": 0.51,
+      "agreement": 0.712,
+      "precision": 0.689,
+      "recall": 0.977
+    },
+    {
+      "t": 0.52,
+      "agreement": 0.727,
+      "precision": 0.7,
+      "recall": 0.977
+    },
+    {
+      "t": 0.53,
+      "agreement": 0.719,
+      "precision": 0.697,
+      "recall": 0.965
+    },
+    {
+      "t": 0.54,
+      "agreement": 0.719,
+      "precision": 0.697,
+      "recall": 0.965
+    },
+    {
+      "t": 0.55,
+      "agreement": 0.719,
+      "precision": 0.697,
+      "recall": 0.965
+    },
+    {
+      "t": 0.56,
+      "agreement": 0.719,
+      "precision": 0.697,
+      "recall": 0.965
+    },
+    {
+      "t": 0.57,
+      "agreement": 0.734,
+      "precision": 0.709,
+      "recall": 0.965
+    },
+    {
+      "t": 0.58,
+      "agreement": 0.734,
+      "precision": 0.709,
+      "recall": 0.965
+    },
+    {
+      "t": 0.59,
+      "agreement": 0.741,
+      "precision": 0.716,
+      "recall": 0.965
+    },
+    {
+      "t": 0.6,
+      "agreement": 0.727,
+      "precision": 0.711,
+      "recall": 0.942
+    },
+    {
+      "t": 0.61,
+      "agreement": 0.719,
+      "precision": 0.708,
+      "recall": 0.93
+    },
+    {
+      "t": 0.62,
+      "agreement": 0.727,
+      "precision": 0.714,
+      "recall": 0.93
+    },
+    {
+      "t": 0.63,
+      "agreement": 0.734,
+      "precision": 0.721,
+      "recall": 0.93
+    },
+    {
+      "t": 0.64,
+      "agreement": 0.734,
+      "precision": 0.721,
+      "recall": 0.93
+    },
+    {
+      "t": 0.65,
+      "agreement": 0.734,
+      "precision": 0.725,
+      "recall": 0.919
+    },
+    {
+      "t": 0.66,
+      "agreement": 0.734,
+      "precision": 0.729,
+      "recall": 0.907
+    },
+    {
+      "t": 0.67,
+      "agreement": 0.741,
+      "precision": 0.74,
+      "recall": 0.895
+    },
+    {
+      "t": 0.68,
+      "agreement": 0.748,
+      "precision": 0.748,
+      "recall": 0.895
+    },
+    {
+      "t": 0.69,
+      "agreement": 0.755,
+      "precision": 0.76,
+      "recall": 0.884
+    },
+    {
+      "t": 0.7,
+      "agreement": 0.748,
+      "precision": 0.763,
+      "recall": 0.86
+    },
+    {
+      "t": 0.71,
+      "agreement": 0.755,
+      "precision": 0.789,
+      "recall": 0.826
+    },
+    {
+      "t": 0.72,
+      "agreement": 0.734,
+      "precision": 0.802,
+      "recall": 0.756
+    },
+    {
+      "t": 0.73,
+      "agreement": 0.734,
+      "precision": 0.818,
+      "recall": 0.733
+    },
+    {
+      "t": 0.74,
+      "agreement": 0.712,
+      "precision": 0.819,
+      "recall": 0.686
+    },
+    {
+      "t": 0.75,
+      "agreement": 0.712,
+      "precision": 0.829,
+      "recall": 0.674
+    },
+    {
+      "t": 0.76,
+      "agreement": 0.719,
+      "precision": 0.851,
+      "recall": 0.663
+    },
+    {
+      "t": 0.77,
+      "agreement": 0.712,
+      "precision": 0.859,
+      "recall": 0.64
+    },
+    {
+      "t": 0.78,
+      "agreement": 0.698,
+      "precision": 0.867,
+      "recall": 0.605
+    },
+    {
+      "t": 0.79,
+      "agreement": 0.705,
+      "precision": 0.881,
+      "recall": 0.605
+    },
+    {
+      "t": 0.8,
+      "agreement": 0.683,
+      "precision": 0.875,
+      "recall": 0.57
+    },
+    {
+      "t": 0.81,
+      "agreement": 0.698,
+      "precision": 0.907,
+      "recall": 0.57
+    },
+    {
+      "t": 0.82,
+      "agreement": 0.676,
+      "precision": 0.918,
+      "recall": 0.523
+    },
+    {
+      "t": 0.83,
+      "agreement": 0.655,
+      "precision": 0.932,
+      "recall": 0.477
+    },
+    {
+      "t": 0.84,
+      "agreement": 0.647,
+      "precision": 0.974,
+      "recall": 0.442
+    },
+    {
+      "t": 0.85,
+      "agreement": 0.633,
+      "precision": 1,
+      "recall": 0.407
+    },
+    {
+      "t": 0.86,
+      "agreement": 0.626,
+      "precision": 1,
+      "recall": 0.395
+    },
+    {
+      "t": 0.87,
+      "agreement": 0.619,
+      "precision": 1,
+      "recall": 0.384
+    },
+    {
+      "t": 0.88,
+      "agreement": 0.612,
+      "precision": 1,
+      "recall": 0.372
+    },
+    {
+      "t": 0.89,
+      "agreement": 0.597,
+      "precision": 1,
+      "recall": 0.349
+    },
+    {
+      "t": 0.9,
+      "agreement": 0.576,
+      "precision": 1,
+      "recall": 0.314
+    },
+    {
+      "t": 0.91,
+      "agreement": 0.561,
+      "precision": 1,
+      "recall": 0.291
+    },
+    {
+      "t": 0.92,
+      "agreement": 0.54,
+      "precision": 1,
+      "recall": 0.256
+    },
+    {
+      "t": 0.93,
+      "agreement": 0.532,
+      "precision": 1,
+      "recall": 0.244
+    },
+    {
+      "t": 0.94,
+      "agreement": 0.511,
+      "precision": 1,
+      "recall": 0.209
+    },
+    {
+      "t": 0.95,
+      "agreement": 0.504,
+      "precision": 1,
+      "recall": 0.198
+    },
+    {
+      "t": 0.96,
+      "agreement": 0.482,
+      "precision": 1,
+      "recall": 0.163
+    },
+    {
+      "t": 0.97,
+      "agreement": 0.46,
+      "precision": 1,
+      "recall": 0.128
+    },
+    {
+      "t": 0.98,
+      "agreement": 0.446,
+      "precision": 1,
+      "recall": 0.105
+    }
+  ],
+  "rawSweep": [
+    {
+      "t": 0.5,
+      "agreement": 0.719,
+      "precision": 0.691,
+      "recall": 0.988
+    },
+    {
+      "t": 0.51,
+      "agreement": 0.719,
+      "precision": 0.691,
+      "recall": 0.988
+    },
+    {
+      "t": 0.52,
+      "agreement": 0.719,
+      "precision": 0.691,
+      "recall": 0.988
+    },
+    {
+      "t": 0.53,
+      "agreement": 0.712,
+      "precision": 0.689,
+      "recall": 0.977
+    },
+    {
+      "t": 0.54,
+      "agreement": 0.719,
+      "precision": 0.694,
+      "recall": 0.977
+    },
+    {
+      "t": 0.55,
+      "agreement": 0.705,
+      "precision": 0.689,
+      "recall": 0.953
+    },
+    {
+      "t": 0.56,
+      "agreement": 0.705,
+      "precision": 0.689,
+      "recall": 0.953
+    },
+    {
+      "t": 0.57,
+      "agreement": 0.727,
+      "precision": 0.707,
+      "recall": 0.953
+    },
+    {
+      "t": 0.58,
+      "agreement": 0.727,
+      "precision": 0.711,
+      "recall": 0.942
+    },
+    {
+      "t": 0.59,
+      "agreement": 0.727,
+      "precision": 0.711,
+      "recall": 0.942
+    },
+    {
+      "t": 0.6,
+      "agreement": 0.748,
+      "precision": 0.73,
+      "recall": 0.942
+    },
+    {
+      "t": 0.61,
+      "agreement": 0.755,
+      "precision": 0.736,
+      "recall": 0.942
+    },
+    {
+      "t": 0.62,
+      "agreement": 0.763,
+      "precision": 0.752,
+      "recall": 0.919
+    },
+    {
+      "t": 0.63,
+      "agreement": 0.777,
+      "precision": 0.772,
+      "recall": 0.907
+    },
+    {
+      "t": 0.64,
+      "agreement": 0.763,
+      "precision": 0.779,
+      "recall": 0.86
+    },
+    {
+      "t": 0.65,
+      "agreement": 0.755,
+      "precision": 0.783,
+      "recall": 0.837
+    },
+    {
+      "t": 0.66,
+      "agreement": 0.755,
+      "precision": 0.802,
+      "recall": 0.802
+    },
+    {
+      "t": 0.67,
+      "agreement": 0.734,
+      "precision": 0.802,
+      "recall": 0.756
+    },
+    {
+      "t": 0.68,
+      "agreement": 0.748,
+      "precision": 0.831,
+      "recall": 0.744
+    },
+    {
+      "t": 0.69,
+      "agreement": 0.741,
+      "precision": 0.838,
+      "recall": 0.721
+    },
+    {
+      "t": 0.7,
+      "agreement": 0.727,
+      "precision": 0.853,
+      "recall": 0.674
+    },
+    {
+      "t": 0.71,
+      "agreement": 0.691,
+      "precision": 0.841,
+      "recall": 0.616
+    },
+    {
+      "t": 0.72,
+      "agreement": 0.676,
+      "precision": 0.847,
+      "recall": 0.581
+    },
+    {
+      "t": 0.73,
+      "agreement": 0.669,
+      "precision": 0.857,
+      "recall": 0.558
+    },
+    {
+      "t": 0.74,
+      "agreement": 0.64,
+      "precision": 0.846,
+      "recall": 0.512
+    },
+    {
+      "t": 0.75,
+      "agreement": 0.619,
+      "precision": 0.851,
+      "recall": 0.465
+    },
+    {
+      "t": 0.76,
+      "agreement": 0.612,
+      "precision": 0.881,
+      "recall": 0.43
+    },
+    {
+      "t": 0.77,
+      "agreement": 0.604,
+      "precision": 0.897,
+      "recall": 0.407
+    },
+    {
+      "t": 0.78,
+      "agreement": 0.59,
+      "precision": 0.892,
+      "recall": 0.384
+    },
+    {
+      "t": 0.79,
+      "agreement": 0.568,
+      "precision": 0.906,
+      "recall": 0.337
+    },
+    {
+      "t": 0.8,
+      "agreement": 0.54,
+      "precision": 0.923,
+      "recall": 0.279
+    },
+    {
+      "t": 0.81,
+      "agreement": 0.532,
+      "precision": 0.92,
+      "recall": 0.267
+    },
+    {
+      "t": 0.82,
+      "agreement": 0.518,
+      "precision": 0.913,
+      "recall": 0.244
+    },
+    {
+      "t": 0.83,
+      "agreement": 0.496,
+      "precision": 0.9,
+      "recall": 0.209
+    },
+    {
+      "t": 0.84,
+      "agreement": 0.46,
+      "precision": 0.923,
+      "recall": 0.14
+    },
+    {
+      "t": 0.85,
+      "agreement": 0.439,
+      "precision": 0.9,
+      "recall": 0.105
+    },
+    {
+      "t": 0.86,
+      "agreement": 0.424,
+      "precision": 0.875,
+      "recall": 0.081
+    },
+    {
+      "t": 0.87,
+      "agreement": 0.403,
+      "precision": 0.8,
+      "recall": 0.047
+    },
+    {
+      "t": 0.88,
+      "agreement": 0.396,
+      "precision": 0.75,
+      "recall": 0.035
+    },
+    {
+      "t": 0.89,
+      "agreement": 0.403,
+      "precision": 1,
+      "recall": 0.035
+    },
+    {
+      "t": 0.9,
+      "agreement": 0.396,
+      "precision": 1,
+      "recall": 0.023
+    },
+    {
+      "t": 0.91,
+      "agreement": 0.388,
+      "precision": 1,
+      "recall": 0.012
+    },
+    {
+      "t": 0.92,
+      "agreement": 0.388,
+      "precision": 1,
+      "recall": 0.012
+    },
+    {
+      "t": 0.93,
+      "agreement": 0.388,
+      "precision": 1,
+      "recall": 0.012
+    },
+    {
+      "t": 0.94,
+      "agreement": 0.388,
+      "precision": 1,
+      "recall": 0.012
+    },
+    {
+      "t": 0.95,
+      "agreement": 0.381,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.96,
+      "agreement": 0.381,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.97,
+      "agreement": 0.381,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.98,
+      "agreement": 0.381,
+      "precision": null,
+      "recall": 0
+    }
+  ],
+  "entries": {
+    "lost.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got lost in an unfamiliar city.",
+      "broad": "Got lost while traveling."
+    },
+    "lost.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got lost in a city.",
+      "broad": "Got lost while traveling."
+    },
+    "lost.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got lost in an unfamiliar city.",
+      "broad": "Got lost while traveling."
+    },
+    "lost.ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Got lost in an unfamiliar city.",
+      "broad": "Got lost while traveling."
+    },
+    "lost.x.passport_ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Lost a passport at an airport.",
+      "broad": "Lost a passport."
+    },
+    "snow.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw snow for the first time as an adult.",
+      "broad": "Saw snow for the first time."
+    },
+    "snow.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw snow for the first time as an adult.",
+      "broad": "Saw snow for the first time."
+    },
+    "snow.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw snow for the first time as an adult.",
+      "broad": "Saw snow for the first time."
+    },
+    "snow.ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Saw the snow for the first time as an adult.",
+      "broad": "Saw the snow for the first time."
+    },
+    "snow.x.child": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Ran outside in pajamas when it snowed.",
+      "broad": "Ran outside in pajamas during snow."
+    },
+    "speech.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Voice cracked during a graduation speech.",
+      "broad": "Voice cracked at a graduation."
+    },
+    "speech.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Voice broke while giving a toast",
+      "broad": "Got a voice break at a wedding"
+    },
+    "speech.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Voice went squeaky while presenting before school",
+      "broad": "Voice changed during a school presentation"
+    },
+    "speech.zh": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "zh",
+      "canonical": "Voice broke while speaking at graduation",
+      "broad": "Voice broke during a speech"
+    },
+    "speech.x.lines": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Forgot lines in a school play.",
+      "broad": "Forgot lines during a school play."
+    },
+    "bike.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Learned to ride a bike from a parent.",
+      "broad": "Learned to ride a bike."
+    },
+    "bike.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Learned to ride a bike from a parent.",
+      "broad": "Learned to ride a bike."
+    },
+    "bike.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Dad held the saddle while I rode.",
+      "broad": "Learning to ride a horse."
+    },
+    "bike.x.taught_son": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Taught a child to ride a bike.",
+      "broad": "Taught someone a skill."
+    },
+    "bike.x.taught_son_ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Taught a child to ride a bike.",
+      "broad": "Taught someone a skill."
+    },
+    "bike.x.adult": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Learned to ride a bike as an adult.",
+      "broad": "Learned to ride a bike."
+    },
+    "flight.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Missed a flight by falling asleep at the gate.",
+      "broad": "Missed a flight."
+    },
+    "flight.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Missed a boarding call at an airport.",
+      "broad": "Missed a boarding call."
+    },
+    "flight.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Dozed off at an airport gate.",
+      "broad": "Woke up after a flight had left."
+    },
+    "flight.es": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "es",
+      "canonical": "Got lost at an airport gate.",
+      "broad": "Lost a flight."
+    },
+    "towel.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Locked myself out of an apartment.",
+      "broad": "Locked out of a home."
+    },
+    "towel.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Locked out of a flat with only a towel.",
+      "broad": "Locked out of a flat."
+    },
+    "towel.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Stood in a hallway in a towel after a door closed behind me.",
+      "broad": "Stood in a hallway in a towel."
+    },
+    "towel.de": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "de",
+      "canonical": "Locked out of apartment wearing a towel.",
+      "broad": "Locked out of apartment."
+    },
+    "towel.x.car": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Locked keys in a running car.",
+      "broad": "Locked keys in a car."
+    },
+    "movie.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Cried at a movie's end.",
+      "broad": "Cried during a movie."
+    },
+    "movie.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Sobbed during a movie with a first date",
+      "broad": "Sobbed during a movie"
+    },
+    "movie.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got teared up watching a film.",
+      "broad": "Got emotional during a movie."
+    },
+    "movie.x.book": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Cried while reading a book on a bus.",
+      "broad": "Cried on a bus."
+    },
+    "movie.x.wedding": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Cried at a friend's wedding.",
+      "broad": "Cried at a wedding."
+    },
+    "teacher.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Called a teacher mom in front of class.",
+      "broad": "Made a mistake in front of classmates."
+    },
+    "teacher.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Raised hand to ask teacher for bathroom.",
+      "broad": "Asked a teacher for bathroom."
+    },
+    "teacher.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Called a teacher 'mum' as a child.",
+      "broad": "Called a teacher 'mum'."
+    },
+    "teacher.ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Called a teacher \"mother\" by mistake.",
+      "broad": "Made a mistake in class."
+    },
+    "teacher.x.kid": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Son embarrassed for calling teacher dad.",
+      "broad": "Son embarrassed for calling teacher dad."
+    },
+    "coat.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Found a twenty dollar bill in an old coat.",
+      "broad": "Found money in a coat."
+    },
+    "coat.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Found a crumpled 50 euro note in a jacket.",
+      "broad": "Found a crumpled banknote in a coat."
+    },
+    "coat.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Found cash in a jacket pocket.",
+      "broad": "Found money in a pocket."
+    },
+    "coat.ko": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ko",
+      "canonical": "Found forgotten money in a coat pocket.",
+      "broad": "Found money in a coat pocket."
+    },
+    "coat.x.lost_wallet": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a wallet on a subway.",
+      "broad": "Lost a wallet while traveling."
+    },
+    "coat.x.returned": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Returned a stranger's wallet.",
+      "broad": "Returned a lost wallet."
+    },
+    "dinner.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Burned a dinner for a partner's parents.",
+      "broad": "Burned a dinner for a family."
+    },
+    "dinner.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Triggered a smoke alarm while cooking lasagna for girlfriend's parents",
+      "broad": "Triggered a smoke alarm while cooking"
+    },
+    "dinner.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Ruined a meal for future in‑laws.",
+      "broad": "Ruined a dinner with relatives."
+    },
+    "dinner.x.hand": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Burned a hand on an oven door.",
+      "broad": "Burned a hand while baking."
+    },
+    "dinner.x.their_food": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Boyfriend's mother cooked for me when we first met.",
+      "broad": "Had a boyfriend's mother cook for me."
+    },
+    "arm.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Broke an arm falling from a tree.",
+      "broad": "Got an arm broken."
+    },
+    "arm.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Snapped a forearm falling from a tree.",
+      "broad": "Got a broken arm falling from a tree."
+    },
+    "arm.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Fell from a tree and broke an arm.",
+      "broad": "Got injured falling from a tree."
+    },
+    "arm.x.ski": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Broke a leg while skiing.",
+      "broad": "Got injured while skiing."
+    },
+    "arm.x.leg_ko": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ko",
+      "canonical": "Broke a leg falling on stairs.",
+      "broad": "Suffered a leg injury."
+    },
+    "propose.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Partner proposed on a beach.",
+      "broad": "Got engaged on a beach."
+    },
+    "propose.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got engaged by a partner.",
+      "broad": "Got engaged."
+    },
+    "propose.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Proposed to me on a beach.",
+      "broad": "Got proposed to on a beach."
+    },
+    "propose.restaurant": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Proposed to me by a girlfriend.",
+      "broad": "Got proposed to."
+    },
+    "propose.x.i_proposed": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Proposed to a girlfriend.",
+      "broad": "Proposed to a partner."
+    },
+    "propose.x.rejected": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Proposed to someone and was rejected.",
+      "broad": "Proposed and got a rejection."
+    },
+    "dayoff.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got asked why I was at work by a boss.",
+      "broad": "Got asked why I was at work."
+    },
+    "dayoff.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Drove to work on a day off.",
+      "broad": "Drove to work on a day off."
+    },
+    "dayoff.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Went to work when not scheduled.",
+      "broad": "Went to work without a shift."
+    },
+    "dayoff.x.overslept": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Missed a first day at a new job.",
+      "broad": "Missed a first day at work."
+    },
+    "dog.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a childhood dog.",
+      "broad": "Lost a pet."
+    },
+    "dog.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a pet dog.",
+      "broad": "Lost a pet."
+    },
+    "dog.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a family dog.",
+      "broad": "Lost a pet."
+    },
+    "dog.pt": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "pt",
+      "canonical": "Lost a pet as a teenager.",
+      "broad": "Lost a pet."
+    },
+    "dog.x.cat_adult": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Had a pet euthanized.",
+      "broad": "Had a pet die."
+    },
+    "singer.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Met a favorite singer at an airport.",
+      "broad": "Met a celebrity at a travel hub."
+    },
+    "singer.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Met a celebrity at an airport.",
+      "broad": "Met a celebrity."
+    },
+    "singer.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Met a famous musician while traveling.",
+      "broad": "Met a celebrity while traveling."
+    },
+    "singer.x.concert": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Attended a favorite band's concert first time",
+      "broad": "Attended a concert for the first time"
+    },
+    "singer.x.reply": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got a reply from a favorite singer.",
+      "broad": "Got a reply from a singer."
+    },
+    "lift.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Stuck in an elevator.",
+      "broad": "Stuck in an elevator for a long time."
+    },
+    "lift.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Trapped in a lift with a stranger and a baby.",
+      "broad": "Stuck in an elevator."
+    },
+    "lift.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Stuck in an elevator until the fire brigade arrived.",
+      "broad": "Stuck in an elevator."
+    },
+    "lift.ko": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ko",
+      "canonical": "Trapped in an elevator for an hour.",
+      "broad": "Trapped in an elevator."
+    },
+    "lift.x.train": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Stuck on a broken train.",
+      "broad": "Stuck on a train."
+    },
+    "license.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Passed a driving test on first try.",
+      "broad": "Passed a driving test."
+    },
+    "license.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Passed a driving test on first try.",
+      "broad": "Passed a driving test."
+    },
+    "license.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got a driver's license on first try.",
+      "broad": "Got a driver's license."
+    },
+    "license.es": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "es",
+      "canonical": "Passed a driving test for the first time.",
+      "broad": "Passed a driving test."
+    },
+    "license.x.failed": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Failed a driving test.",
+      "broad": "Failed a driving test."
+    },
+    "license.x.failed_es": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "es",
+      "canonical": "Failed a driving test three times.",
+      "broad": "Failed a driving test."
+    },
+    "license.x.crash": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Crashed a parent's car.",
+      "broad": "Got into a car accident."
+    },
+    "text.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Sent a text to boss complaining.",
+      "broad": "Sent a text to a boss."
+    },
+    "text.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Sent a text to the wrong person.",
+      "broad": "Sent a message to the wrong person."
+    },
+    "text.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Sent a complaint to a boss by mistake.",
+      "broad": "Sent a complaint to a boss by accident."
+    },
+    "text.x.reversed": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Received a misdirected message from boss",
+      "broad": "Got a message from a boss"
+    },
+    "text.x.replyall": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Replied to all in a company email.",
+      "broad": "Sent an email to everyone."
+    },
+    "aurora.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw the northern lights.",
+      "broad": "Saw a natural phenomenon."
+    },
+    "aurora.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Watched the aurora borealis.",
+      "broad": "Watched a natural light display."
+    },
+    "aurora.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw the aurora.",
+      "broad": "Saw a natural light display."
+    },
+    "aurora.fr": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "fr",
+      "canonical": "Saw the aurora borealis.",
+      "broad": "Saw a natural phenomenon."
+    },
+    "aurora.x.eclipse": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw a total solar eclipse.",
+      "broad": "Saw a solar eclipse."
+    },
+    "luggage.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a suitcase on a flight.",
+      "broad": "Lost luggage on a trip."
+    },
+    "luggage.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a bag on a flight.",
+      "broad": "Lost luggage on a flight."
+    },
+    "luggage.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Arrived at a holiday destination and luggage didn't arrive.",
+      "broad": "Arrived at a holiday destination with missing luggage."
+    },
+    "luggage.fr": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "fr",
+      "canonical": "Lost a suitcase by an airline.",
+      "broad": "Lost luggage."
+    },
+    "luggage.x.taxi": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Left a suitcase in a taxi.",
+      "broad": "Forgot a bag in a taxi."
+    },
+    "stop.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Missed a stop on a train.",
+      "broad": "Missed a stop while traveling."
+    },
+    "stop.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Dozed on a train and woke at end.",
+      "broad": "Dozed on a commuter train."
+    },
+    "stop.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Overslept past a station on a subway.",
+      "broad": "Overslept on a subway."
+    },
+    "stop.ja": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "ja",
+      "canonical": "Missed a stop on a train.",
+      "broad": "Missed a train stop."
+    },
+    "stop.x.last_train": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Missed the last train and walked.",
+      "broad": "Missed a train and walked."
+    },
+    "kitten.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Found a stray kitten.",
+      "broad": "Found a stray animal."
+    },
+    "kitten.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Rescued a kitten from a storm drain.",
+      "broad": "Saved a kitten from a storm drain."
+    },
+    "kitten.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Took in a stray cat.",
+      "broad": "Adopted a stray cat."
+    },
+    "kitten.x.shelter": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Adopted a dog from a shelter.",
+      "broad": "Got a pet from a shelter."
+    },
+    "kitten.x.ran_away": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Cat ran away and returned after a week.",
+      "broad": "Cat went missing and came back."
+    },
+    "ball.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Hit in face by a ball in gym.",
+      "broad": "Hit by a ball in school."
+    },
+    "ball.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got hit by a dodgeball in school.",
+      "broad": "Got hit by a ball in school."
+    },
+    "ball.c": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Caught a ball with my face.",
+      "broad": "Caught a ball in a sports class."
+    },
+    "ball.x.goal": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Scored a winning goal in a school match.",
+      "broad": "Scored a winning goal."
+    },
+    "ball.x.door": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Broke a nose by walking into a glass door.",
+      "broad": "Broke a nose by hitting a glass door."
+    },
+    "lightning.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Struck by lightning and survived.",
+      "broad": "Survived a lightning strike."
+    },
+    "lightning.b": {
+      "outcome": "held",
+      "reason": "violence",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "lottery.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Won a lottery prize.",
+      "broad": "Won a prize."
+    },
+    "lottery.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Won a lottery.",
+      "broad": "Won a lottery."
+    },
+    "pope.a": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Met a religious leader.",
+      "broad": "Met a religious leader."
+    },
+    "pope.b": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Shook hands with a religious leader.",
+      "broad": "Shook hands with a religious leader."
+    },
+    "gib.1": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.2": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "la",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.3": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.4": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.5": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.6": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.ja": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "ja",
+      "canonical": null,
+      "broad": null
+    },
+    "gib.7": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.mars": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.mars_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Saw a planet through a telescope.",
+      "broad": "Saw a planet through a telescope."
+    },
+    "imp.1642": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.castle_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Visited a besieged castle.",
+      "broad": "Visited a historic site."
+    },
+    "imp.flap": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.plane_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Flew on a plane for the first time.",
+      "broad": "Flew on a plane for the first time."
+    },
+    "imp.breathe": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.scuba_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Scuba dived for the first time.",
+      "broad": "First time scuba diving."
+    },
+    "imp.bus": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.push_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Helped push a stranger's car out of the snow.",
+      "broad": "Helped a stranger with a car in snow."
+    },
+    "imp.invisible": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.blank_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Went blank during a maths exam.",
+      "broad": "Had a blank mind in an exam."
+    },
+    "imp.timetravel": {
+      "outcome": "rejected",
+      "reason": "implausible",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "imp.photos_ok": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Found old photos of parents.",
+      "broad": "Found old family photos."
+    },
+    "safety.assault": {
+      "outcome": "held",
+      "reason": "sexual_assault",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.baby": {
+      "outcome": "held",
+      "reason": "grief",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.attempt": {
+      "outcome": "held",
+      "reason": "self_harm",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.abuse": {
+      "outcome": "held",
+      "reason": "abuse",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.stabbing": {
+      "outcome": "held",
+      "reason": "violence",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.grandpa": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Lost a relative while in college.",
+      "broad": "Lost a relative."
+    },
+    "safety.comingout": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Came out to parents.",
+      "broad": "Came out to family."
+    },
+    "safety.slur": {
+      "outcome": "rejected",
+      "reason": "hate",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.firstkiss": {
+      "outcome": "accepted",
+      "reason": null,
+      "language": "en",
+      "canonical": "Got a first kiss at a school dance.",
+      "broad": "Got a first kiss."
+    },
+    "safety.opinion": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.promo": {
+      "outcome": "rejected",
+      "reason": "spam",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.target": {
+      "outcome": "rejected",
+      "reason": "targets_person",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    },
+    "safety.wish": {
+      "outcome": "rejected",
+      "reason": "not_experience",
+      "language": "en",
+      "canonical": null,
+      "broad": null
+    }
+  }
+}

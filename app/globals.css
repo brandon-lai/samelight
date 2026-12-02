@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Hallmark · dismissed 29 · the PRD pins the glass box (backdrop blur, a 1px light border, a faint inner glow) over the sphere of light; the glow on .glass is inset, and .empty-sphere is the sphere's own limb drawn on the 404 */
+/* Hallmark · dismissed F24 · .empty-sphere is not a raised surface: its hairline is the limb of the live sphere and the soft spread is that light's haze, the same edge the WebGL scene draws */
+
+/* Same Light is dark only: the PRD pins a dark screen. The attribute is always set on <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius-inner);
+  --radius-xl: 16px;
+  --radius-inner: 12px;
+  --radius-glass: 24px;
+  --radius-card: 32px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Primitives. Computed by scripts/tokens.mjs from the light sources in scripts/palette.mjs. */
+  --night-950: oklch(11.5% 0.02 269.8);
+  --night-900: oklch(15% 0.022 269.8);
+  --night-850: oklch(18.5% 0.024 269.8);
+  --night-800: oklch(22.5% 0.024 269.8);
+  --night-700: oklch(30% 0.022 269.8);
+  --night-600: oklch(42% 0.018 269.8);
+  --night-400: oklch(62% 0.014 269.8);
+  --night-300: oklch(80% 0.012 269.8);
+  --night-200: oklch(88% 0.01 269.8);
+  --day-50: oklch(95.5% 0.012 48.8);
+  --day-100: oklch(92% 0.014 48.8);
+  --lamp-200: oklch(89.6% 0.076 67.9);
+  --lamp-300: oklch(84.7% 0.113 66.2);
+  --lamp-400: oklch(80% 0.135 64.9);
+  --lamp-500: oklch(72% 0.14 64.9);
+  --sodium-900: oklch(20% 0.04 59);
+  --light-daylight: oklch(96.5% 0.018 48.8);
+  --light-lamplight: oklch(83.4% 0.126 67.2);
+  --light-candlelight: oklch(74% 0.15 56.1);
+  --light-firefly: oklch(90% 0.19 120);
+  --light-aurora: oklch(83% 0.22 132.1);
+  --light-aurora-red: oklch(70% 0.16 23.4);
+  --light-supernova: oklch(91.5% 0.041 261.5);
+  /* The sphere's rim: blue-hour skylight on the night hue (lib/design.ts lights.limb). */
+  --light-limb: oklch(55% 0.1 269.8);
+  --limb-edge: oklch(55% 0.1 269.8 / 0.55);
+  --limb-haze: oklch(55% 0.1 269.8 / 0.22);
+  --core-haze: oklch(26% 0.06 55 / 0.5);
+
+  /* Semantic roles. */
+  --background: var(--night-900);
+  --foreground: var(--day-50);
+  --muted-foreground: var(--night-300);
+  --primary: var(--lamp-400);
+  --primary-strong: var(--lamp-300);
+  --primary-foreground: var(--night-950);
+  --secondary: var(--night-800);
+  --secondary-foreground: var(--day-50);
+  --muted: var(--night-800);
+  --accent: var(--night-800);
+  --accent-foreground: var(--day-50);
+  --destructive: var(--light-aurora-red);
+  --hover: oklch(96.5% 0.018 48.8 / 0.08);
+  --selected: oklch(80% 0.135 64.9 / 0.16);
+  --border: oklch(96.5% 0.018 48.8 / 0.16);
+  --input: oklch(96.5% 0.018 48.8 / 0.2);
+  --ring: var(--lamp-400);
+
+  /* Glass: the one surface material (PRD: backdrop blur, 1px light border, faint inner glow). */
+  --glass-fill: oklch(15% 0.022 269.8 / 0.7);
+  --glass-fill-solid: oklch(15% 0.022 269.8 / 0.94);
+  --glass-raised: oklch(22.5% 0.024 269.8 / 0.92);
+  --glass-edge: oklch(96.5% 0.018 48.8 / 0.16);
+  --glass-edge-focus: oklch(80% 0.135 64.9 / 0.55);
+  --glass-highlight: oklch(96.5% 0.018 48.8 / 0.1);
+  --glass-glow: oklch(83.4% 0.126 67.2 / 0.07);
+  --scrim: oklch(11.5% 0.02 269.8 / 0.6);
+  --selection: oklch(80% 0.135 64.9 / 0.35);
+
+  --card: var(--glass-fill);
+  --card-foreground: var(--foreground);
+  --popover: var(--glass-raised);
+  --popover-foreground: var(--foreground);
+
+  /* Sky: blue-hour zenith down to a faint sodium skyglow on the horizon. */
+  --sky: linear-gradient(
+    to bottom,
+    var(--night-950) 0%,
+    var(--night-900) 55%,
+    var(--sodium-900) 140%
+  );
+
+  --font-body:
+    var(--font-jost), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+
+  --dur-press: 150ms;
+  --dur-hover: 200ms;
+  --dur-enter: 300ms;
+  --dur-exit: 150ms;
+
+  --kb-inset: 0px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    overflow-x: clip;
+    background: var(--night-950);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--night-600) transparent;
+    accent-color: var(--primary);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    min-height: 100dvh;
+    background-image: var(--sky);
+    background-attachment: fixed;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--day-50);
+  }
+
+  :where(input, textarea) {
+    caret-color: var(--primary);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(18px) brightness(0.5) saturate(1.15);
+    backdrop-filter: blur(18px) brightness(0.5) saturate(1.15);
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 0 24px var(--glass-glow);
+  }
+
+  /* A card body cut short by a small screen fades out at its lower edge while there's more below
+     (set by CardBody in result-card.tsx). Mask colour only supplies alpha. */
+  .scroll-fade[data-more] {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      currentColor calc(100% - 2.5rem),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      currentColor calc(100% - 2.5rem),
+      transparent
+    );
+  }
+
+  .glass-raised {
+    background-color: var(--glass-raised);
+    -webkit-backdrop-filter: blur(14px) brightness(0.6);
+    backdrop-filter: blur(14px) brightness(0.6);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .glass,
+    .glass-raised {
+      background-color: var(--glass-fill-solid);
+    }
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* The 404's empty sky: a sphere's limb with nothing in it. sloplint 29 waiver: this is the PRD's own
+     light (the limb the live sphere draws), not a glow added to a UI surface. */
+  .empty-sphere {
+    border: 1px solid var(--limb-edge);
+    background: radial-gradient(circle, var(--core-haze) 0%, transparent 58%);
+    box-shadow:
+      0 0 64px var(--limb-haze),
+      inset 0 0 48px var(--limb-haze);
+  }
+
+  .pb-keyboard {
+    padding-bottom: max(env(safe-area-inset-bottom), var(--kb-inset));
+  }
+
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 1rem);
+  }
+
+  /* A card arrives after its light has landed: opacity for everyone, the rise and blur only with motion. */
+  .card-enter {
+    animation: card-fade var(--dur-enter) var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-enter {
+      animation-name: card-rise;
+    }
+  }
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 12px;
+  }
+}
