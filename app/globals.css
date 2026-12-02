@@ -208,16 +208,17 @@
   }
 
   /* A card body cut short by a small screen fades out at its lower edge while there's more below
-     (set by CardBody in result-card.tsx). Mask colour only supplies alpha. */
+     (set by CardBody in result-card.tsx). Mask colour only supplies alpha. One line deep: a deeper
+     fade dimmed the held card's 911 line at 320x568 when nothing but the lines after it was cut. */
   .scroll-fade[data-more] {
     -webkit-mask-image: linear-gradient(
       to bottom,
-      currentColor calc(100% - 2.5rem),
+      currentColor calc(100% - 1.5rem),
       transparent
     );
     mask-image: linear-gradient(
       to bottom,
-      currentColor calc(100% - 2.5rem),
+      currentColor calc(100% - 1.5rem),
       transparent
     );
   }

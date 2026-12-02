@@ -15,7 +15,8 @@ export default function AboutPage() {
   const turnstile = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   return (
     <div className="pt-safe min-h-dvh px-5 pb-16 sm:px-8">
-      <header className="mx-auto flex max-w-[62ch] items-center justify-between pt-2">
+      {/* 17px here too, so 62ch measures the same width as the main column below. */}
+      <header className="mx-auto flex max-w-[62ch] items-center justify-between pt-2 text-[17px]">
         <Link
           href="/"
           aria-label={HEADER.home}

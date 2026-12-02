@@ -225,7 +225,13 @@ The sphere is a light model, not a particle effect. Everything in it follows fro
 All behaviour comes from shadcn/ui on Base UI, re-themed here; nothing is hand-rolled.
 
 - **Glass input** (textarea): grows from one line to three; Enter sends, Shift+Enter does nothing (one moment, one line). `enterkeyhint="send"`. A visible hint below it says how to send. The accessible name is "Share one experience from your life". While the daily limit applies, the hint says when the words in the box can go instead ("You can send this after 7:00 PM.").
-- **Result card** (Card): label, "You and N others", the score in Jost 200 with its tier name and swatch, the live count, Share and Write another. On a short screen the text scrolls inside the card while its actions stay pinned, and the lower edge fades while there's more. The held card shows no daily count (a tally right after a disclosure reads as an invitation to go again), keeps hotline numbers on one line and makes "call 911" a link.
+- **Result card** (Card): label, "You and N others", the score in Jost 200 with its tier name and swatch, the live count, Share and Write another. On a short screen the text scrolls inside the card while its actions stay pinned, and the lower edge fades, one line deep (1.5rem), while there's more. The held card:
+  - shows no daily count, because a tally right after a disclosure reads as an invitation to go again
+  - keeps hotline numbers on one line
+  - lists "call 911" first, directly under Call 988 and Text 988, so a short screen cuts the other lines and never this one
+  - grows to the viewport less the header (`calc(100dvh - 7rem)`) before it scrolls
+
+  Measured: the 911 line is clear of the fade at 375×667 and 320×568.
 - **Cluster label** (Tooltip with a virtual anchor at the cluster's screen position): label and count, or "Its name stays private until 5 people share it" under five.
 - **Toast** (Sonner): copy-link confirmation only.
 - **Share dialog** (Dialog, ToggleGroup, Switch): Common or Rare card, the "Show my words" toggle (off by default, drawn on this device only), Share, Download, Copy link.
@@ -317,3 +323,8 @@ Both are well inside the 16.7 ms frame at 60 fps. The frame loop stops when the 
   - The 404 text crossed its circle at 390.
   - The contact line is a marked slot.
 - All except the marked slot were fixed in one batch, and the cards were re-measured at 1440, 390, 375×667 and 320×568.
+- Round 2: `fix`. Every round-1 fix checked out, but it found one HIGH: at 375×667, the held card's last line, "If you're in danger right now, call 911.", sat just below the scroll edge with no cue.
+  - The fix: the 911 line moved to the top of the list, the card's cap became the viewport less the header, and the fade became one line deep. The fade had dimmed the 911 line at 320×568.
+  - The cards were re-measured and the Tab order re-checked.
+  - The same batch lined the About header up with its column (a LOW finding).
+  - This batch was not re-reviewed; the review stops at two rounds.

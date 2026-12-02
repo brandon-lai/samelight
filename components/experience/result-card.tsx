@@ -209,7 +209,7 @@ export function ResultCard({
     case "held": {
       const extra = HELD.extra[outcome.body.category]
       return (
-        <Card className="card-enter max-h-[min(34rem,calc(100dvh-7rem))]">
+        <Card className="card-enter max-h-[calc(100dvh-7rem)]">
           <CardBody>
             <CardHeader>
               {title(HELD.title)}
@@ -236,7 +236,13 @@ export function ResultCard({
                   {HELD.text}
                 </a>
               </div>
+              {/* The emergency line comes first, so a short screen cuts the other lines, never this one. */}
               <ul className="flex flex-col gap-2 text-muted-foreground">
+                <li>
+                  <a className={link} href="tel:911">
+                    {HELD.danger}
+                  </a>
+                </li>
                 <li>
                   <a
                     className={link}
@@ -262,11 +268,6 @@ export function ResultCard({
                     rel="noreferrer"
                   >
                     {HELD.elsewhere}
-                  </a>
-                </li>
-                <li>
-                  <a className={link} href="tel:911">
-                    {HELD.danger}
                   </a>
                 </li>
               </ul>

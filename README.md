@@ -15,7 +15,7 @@ Production runs with **no database and no models**. Nothing free was available t
 
 So at https://thesamelight.vercel.app:
 
-- **The sphere is simulated.** About 90,000 entries in power-law clusters come from a seeded PRNG (seed 20261201). They're labelled "Simulated" in the header, in every hover label, on About and in the social image. A simulated count is never presented as people.
+- **The sphere is simulated.** About 90,000 entries in power-law clusters come from a seeded PRNG (seed 20261201). They're labelled "Simulated" in the header, in every hover label, in the preview card and on About. The social image shows no entries or counts, so it has nothing to label. A simulated count is never presented as people.
 - **You can still try it.** Type, press Enter, watch the flight and see a landing. The card says plainly that it's a preview: your words weren't sent, saved, matched or scored. In this mode the page doesn't send them at all.
 - **`POST /experience` refuses:** `503 {"error":"no_database","reason":"…"}`.
 
